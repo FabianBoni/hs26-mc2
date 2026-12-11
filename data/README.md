@@ -1,30 +1,8 @@
-# Places365-Standard data
+# Places365-Standard dataset
 
-This repository pins the Places365-Standard 256 × 256 training and validation archives and the file-list archive using SHA-256 checksums. Use the prepared course dataset or obtain the archives through the dataset provider. [Places365 access](https://places2.csail.mit.edu/download.html)
+Place the extracted 256 × 256 training and validation images and the official
+Places365-Standard file lists under `data/places365/` for `mc2.ipynb`. The notebook
+uses torchvision's `Places365` loader with `small=True` and `download=False`.
 
-## Use a prepared copy
-
-From the repository root, point the loader at the directory containing `data_256_standard`, `val_256`, and the Places365 file lists.
-
-```bash
-python data/download.py --root /path/to/places365
-```
-
-You can also set `PLACES365_ROOT` to that directory. The loader checks both splits without downloading any files.
-
-## Prepare a copy from the original archives
-
-Place the three archives in a fresh directory. From the repository root, set `PLACES365_ROOT` to that directory and run:
-
-```bash
-manifest="$PWD/data/places365-standard-256.sha256"
-(
-  set -e
-  cd "$PLACES365_ROOT"
-  sha256sum --check "$manifest"
-  tar -xf filelist_places365-standard.tar
-  tar -xf val_256.tar
-  tar -xf train_256_places365standard.tar
-  mv data_256 data_256_standard
-)
-```
+The training and validation image directories are `data_256_standard/` and
+`val_256/` inside the dataset directory. Git ignores the dataset directory.

@@ -31,8 +31,6 @@ Set up the following components:
 * **Weights & Biases (W&B, optional):** configurations, training metrics, and system utilization for Optional Experiment 1. If compute nodes cannot reach the service, record offline and synchronize afterwards.
 * **Places365-Standard:** the 256 x 256 image version, with 365 scene classes. Configure the shared dataset path through an environment variable or command-line argument. Use `torchvision.datasets.Places365` with `small=True` and `download=False` after the shared copy is prepared.
 
-See [Places365 setup and archive checksums](data/README.md).
-
 Use a small, reproducible subset for development and the required experiments. Use the full training split for Optional Experiment 1.
 Keep the validation split separate from training.
 Store checkpoints, measurements, graphs, and traces in your own output directory.
