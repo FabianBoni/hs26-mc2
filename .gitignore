@@ -10,3 +10,6 @@ Results/*/*.log
 
 Results/Experiment 4/validation-*/
 Results/Experiment 4/slurm-*.err
+
+/data/places.pt
+Results/Experiment 5/slurm-*.err

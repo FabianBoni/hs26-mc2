@@ -1,0 +1,5 @@
+batch,mode,unique_graphs,graph_breaks,generated_kernels,pre_fusion_nodes,recompile_log_lines,post_startup_compilations
+4,eager,0,0,0,0,0,0
+4,compiled,1,0,27,54,0,0
+4096,eager,0,0,0,0,0,0
+4096,compiled,1,0,29,56,0,0

@@ -10,7 +10,7 @@ I want to find out how batch size, hardware, and profiling affect the performanc
 | [2 · CPU profiling](Experiment%202/experiment_2.ipynb) | I compare step time and throughput and trace costly operations back to the Torchview graph. |
 | [3 · CPU and GPU](Experiment%203/experiment_3.ipynb) | I ran the CPU and GPU benchmarks on Calculon and saved the measurements, traces, and speedup plots. My interpretation is still open. |
 | [4 · Profiling overhead](Experiment%204/experiment_4.ipynb) | I compare four profiling modes on the Calculon CPU and GPU alongside my local CPU measurements. |
-| [5 · Batch size](Experiment%205/experiment_5.ipynb) | I have the benchmark loop. I still need to measure throughput and GPU utilization. |
+| [5 · Batch size](Experiment%205/experiment_5.ipynb) | I measure training steps, throughput, memory and GPU utilization at batch sizes 4, 16, 256 and 4096. |
 | [6 · Compilation](Experiment%206/experiment_6.ipynb) | I plan to find out when compilation pays off. |
 | [7 · SDPA](Experiment%207/experiment_7.ipynb) | I plan to compare attention backends and their effect on a full training step. |
 | [8 · Data loading](Experiment%208/experiment_8.ipynb) | I plan to measure GPU wait time and finish my reflection. |
@@ -45,7 +45,6 @@ I need a CUDA-enabled PyTorch build with profiler support and CUPTI. My scripts 
 ```bash
 export VENV="$VIRTUAL_ENV"
 bash cluster/submit.sh exp3
-bash cluster/submit.sh exp5 --batches 4 64 --trace
 squeue -u "$USER"
 ```
 
@@ -65,6 +64,26 @@ sbatch -M cluster cluster/exp4.sh
 ```
 
 I copy the run directories back to `Results/Experiment 4/` and select them in the notebook. I render graphs locally from the layer tables with Graphviz. I keep the complete run folders outside Git and the combined measurements in `comparisons/`.
+
+### Experiment 5 on Calculon
+
+I create the private sweep input locally with `python -m src.utils.exp5_inputs data/places.pt`. I use a clean output path so earlier inputs stay intact. I copy this file, the original `data/inputs.pt`, the source files, the Slurm script and my provenance record into the private experiment directory on Calculon. I keep the single-GPU sweep separate from the shared runner's short test on exported batches.
+
+```bash
+git rev-parse HEAD > provenance.txt
+git status --short >> provenance.txt
+sha256sum src/experiments/exp5.py src/utils/{benchmarking,smallvit,paths,gpu_samples,exp5_inputs,data_loading}.py cluster/exp5.sh data/{inputs,places}.pt >> provenance.txt
+```
+
+I submit from that directory with the existing Experiment 3 environment.
+
+```bash
+export VENV="$HOME/envs/hs26-mc2-exp3"
+mkdir -p "Results/Experiment 5"
+sbatch -M cluster cluster/exp5.sh
+```
+
+I copy the completed run and logs back to `Results/Experiment 5/` and select the job directory in the notebook. I generate tables and plots locally from the saved CSV files and traces.
 
 ## Results and compatibility
 

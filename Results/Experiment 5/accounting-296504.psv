@@ -1,0 +1,2 @@
+JobID|JobName|Partition|State|ExitCode|NodeList|Elapsed|AllocTRES
+296504|vit-exp5|performance|COMPLETED|0:0|calc-g-002|00:06:10|billing=52,cpu=4,gres/gpu=1,mem=8G,node=1
