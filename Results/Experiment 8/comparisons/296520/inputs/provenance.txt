@@ -1,0 +1,21 @@
+e17336ab8f44d3f5c6b6853d8d9e7e9b1203b0db
+ M "Experiment 8/experiment_8.ipynb"
+ M src/experiments/exp8.py
+?? cluster/exp8.sh
+?? src/utils/exp8_dataset.py
+?? src/utils/exp8_inputs.py
+?? src/utils/exp8_monitor.py
+fdee6921cdeb4f92a8072328e1332831259aa9776b2ad7621731b9e4139bc148  src/experiments/exp4.py
+618682db20c61c9df5ecea82094528abbde776fb77cbc3cc9db7b320f47485f1  src/experiments/exp8.py
+93a20eee63100948220a7a8d4745e39fca6ebe5582fa1c9a82fe50ca31d2c129  src/utils/benchmarking.py
+f688c810852ab4c6fe449bb6996585e74c8fd3dd6e4fee75c3dc0f2fd08ec29e  src/utils/smallvit.py
+f6ceb54ccf5e5264dc7e0814527417082f9bbd4909fb2f5f635cd927720e5cdf  src/utils/paths.py
+053a2bf79e012e5f1eef776332197c89e4984d077a459c0a2f60d44572bcd6f3  src/utils/gpu_samples.py
+1293e627ee8b0ffff480bd0cdc8e570336cbd99b650b63c821c2e8cf67460b33  src/utils/data_loading.py
+f55208d689ae36e62e0434f8e49860e8fc97f58a68cd3582abbc3be55969a94a  src/utils/exp8_dataset.py
+8929d1bb034aa2d8557d4ed453e184a9dc96821fe2b03cf669015c0fe7a0e72a  src/utils/exp8_inputs.py
+491fa17e23c8901f624e8863920f53f2eaf74de2df5d2d7cfc84673eaae9fc36  src/utils/exp8_monitor.py
+9f2308c3b5173f8d0f1ec8eb3a256123849c9297a38dafeae6a968c48a6ca4ac  cluster/exp8.sh
+be7735a05fc686cbdf67ff29c4451ef1e35d7dcfbe74af7bf31c46ad82dfa103  data/inputs.pt
+078b9248c8c7005f563c92d35a2d179b5880a6ae80ebdfbd4c43b6940066d8ad  hyp
+ff753055e66824522ebed44854ce3dca0e1db8577215feefb0fdab63b0ea4f94  data/train.tar

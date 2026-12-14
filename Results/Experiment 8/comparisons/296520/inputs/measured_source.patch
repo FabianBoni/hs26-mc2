@@ -1,0 +1,339 @@
+--- a/src/experiments/exp8.py
++++ b/src/experiments/exp8.py
+@@ -24,6 +24,7 @@
+ 
+ 
+ def loader(dataset, batch, workers, seed, use_pinned_memory=True, prefetch=2):
++
+     return torch.utils.data.DataLoader(
+         dataset,
+         batch_size=batch,
+@@ -72,13 +73,13 @@
+     torch.cuda.synchronize()
+     end = perf_counter()
+     assert torch.isfinite(loss)
+-    startup = {
+-        "loader_ms": (created - start) * 1000,
+-        "iterator_ms": (ready - created) * 1000,
+-        "first_next_ms": wait * 1000,
+-        "ready_ms": (arrived - start) * 1000,
+-        "first_step_ms": (end - before) * 1000,
+-    }
++    startup = dict(
++        loader_ms=(created - start) * 1000,
++        iterator_ms=(ready - created) * 1000,
++        first_next_ms=wait * 1000,
++        ready_ms=(arrived - start) * 1000,
++        first_step_ms=(end - before) * 1000,
++    )
+     return model, opt, iterator, inputs, [ids], startup
+ 
+ 
+@@ -135,29 +136,29 @@
+         previous, left, right, done = events[3 * i : 3 * i + 4]
+         device_ms = left.elapsed_time(right) if volume else None
+         rows.append(
+-            {
+-                "step": i,
+-                "wait_ms": wait * 1000 if volume else None,
+-                "submit_ms": submit,
+-                "device_ms": device_ms,
+-                "bytes": volume,
+-                "gb_s": volume / device_ms / 1e6 if device_ms else None,
+-                "host_ms": host_ms,
+-                "completion_ms": previous.elapsed_time(done),
+-                "offset_ms": events[0].elapsed_time(done),
+-            }
++            dict(
++                step=i,
++                wait_ms=wait * 1000 if volume else None,
++                submit_ms=submit,
++                device_ms=device_ms,
++                bytes=volume,
++                gb_s=volume / device_ms / 1e6 if device_ms else None,
++                host_ms=host_ms,
++                completion_ms=previous.elapsed_time(done),
++                offset_ms=events[0].elapsed_time(done),
++            )
+         )
+     stats.update(
+-        {
+-            "start_unix": epoch,
+-            "seconds": elapsed,
+-            "steps": steps,
+-            "images": steps * BATCH,
+-            "batch_ms": elapsed * 1000 / steps,
+-            "images_s": steps * BATCH / elapsed,
+-            "allocated_mib": torch.cuda.max_memory_allocated() / 2**20,
+-            "reserved_mib": torch.cuda.max_memory_reserved() / 2**20,
+-        }
++        dict(
++            start_unix=epoch,
++            seconds=elapsed,
++            steps=steps,
++            images=steps * BATCH,
++            batch_ms=elapsed * 1000 / steps,
++            images_s=steps * BATCH / elapsed,
++            allocated_mib=torch.cuda.max_memory_allocated() / 2**20,
++            reserved_mib=torch.cuda.max_memory_reserved() / 2**20,
++        )
+     )
+     stats.update(sample_stats(gpu))
+     return stats, rows, cpu, gpu
+@@ -173,7 +174,7 @@
+     hashes = []
+     captures = []
+     for workers in WORKERS:
+-        model, opt, it, inputs, _order, _startup = prepare(dataset, workers, 42, reset)
++        model, opt, it, inputs, order, startup = prepare(dataset, workers, 42, reset)
+         monitor = Monitor(it, uuid)
+         monitor.begin()
+         now = time.time()
+@@ -181,7 +182,7 @@
+             x, (y, _), _ = fetch(it)
+             train_step(model, opt, *transfer(x, y))
+         torch.cuda.synchronize()
+-        stats, _cpu, gpu = monitor.finish(now, time.time())
++        stats, cpu, gpu = monitor.finish(now, time.time())
+         assert len(monitor.pids) == workers + 1 and stats["pss_mib_end"] < 16000
+         print(workers, stats, sample_stats(gpu))
+         del it
+@@ -211,7 +212,7 @@
+         seed = 42 + rep
+         expected = None
+         for location, w in conditions[rep:] + conditions[:rep] + [("resident", None)]:
+-            key = {"repeat": rep, "seed": seed, "storage": location, "workers": w}
++            key = dict(repeat=rep, seed=seed, storage=location, workers=w)
+             model, opt, it, inputs, order, startup = prepare(
+                 datasets.get(location, datasets["shared"]), w or 0, seed, reset
+             )
+@@ -247,26 +248,24 @@
+         warmup(model, opt, it, inputs, order)
+         folder = out / "traces" / str(workers)
+         folder.mkdir(parents=True)
+-        with (
+-            profile(activities=[ProfilerActivity.CPU, ProfilerActivity.CUDA]) as prof,
+-            record_function("pipeline"),
+-        ):
+-            for _ in range(6):
+-                with record_function("wait"):
+-                    x, (y, _), _ = fetch(it)
+-                with record_function("H2D"):
+-                    x, y = transfer(x, y)
+-                with record_function("reset"):
+-                    opt.zero_grad(set_to_none=True)
+-                with record_function("forward"):
+-                    logits = model(x)
+-                with record_function("loss"):
+-                    loss = torch.nn.functional.cross_entropy(logits, y)
+-                with record_function("backward"):
+-                    loss.backward()
+-                with record_function("optimizer"):
+-                    opt.step()
+-            torch.cuda.synchronize()
++        with profile(activities=[ProfilerActivity.CPU, ProfilerActivity.CUDA]) as prof:
++            with record_function("pipeline"):
++                for _ in range(6):
++                    with record_function("wait"):
++                        x, (y, _), _ = fetch(it)
++                    with record_function("H2D"):
++                        x, y = transfer(x, y)
++                    with record_function("reset"):
++                        opt.zero_grad(set_to_none=True)
++                    with record_function("forward"):
++                        logits = model(x)
++                    with record_function("loss"):
++                        loss = torch.nn.functional.cross_entropy(logits, y)
++                    with record_function("backward"):
++                        loss.backward()
++                    with record_function("optimizer"):
++                        opt.step()
++                torch.cuda.synchronize()
+         del it
+         prof.export_chrome_trace(str(folder / "trace.json"))
+         (folder / "operators.txt").write_text(prof.key_averages().table(row_limit=-1))
+@@ -285,28 +284,28 @@
+     if mode == "validate":
+         save(
+             out / "environment.json",
+-            {
+-                "job": os.environ["SLURM_JOB_ID"],
+-                "node": platform.node(),
+-                "gpu": props.name,
+-                "uuid": uuid,
+-                "capacity_mib": props.total_memory / 2**20,
+-                "python": platform.python_version(),
+-                "cuda": torch.version.cuda,
+-                "cudnn": torch.backends.cudnn.version(),
+-                "cpu": next(
++            dict(
++                job=os.environ["SLURM_JOB_ID"],
++                node=platform.node(),
++                gpu=props.name,
++                uuid=uuid,
++                capacity_mib=props.total_memory / 2**20,
++                python=platform.python_version(),
++                cuda=torch.version.cuda,
++                cudnn=torch.backends.cudnn.version(),
++                cpu=next(
+                     line.split(":")[1].strip()
+                     for line in Path("/proc/cpuinfo").read_text().splitlines()
+                     if "model name" in line
+                 ),
+-                "affinity": sorted(os.sched_getaffinity(0)),
+-                "threads": torch.get_num_threads(),
+-                "interop": torch.get_num_interop_threads(),
+-                "versions": {
++                affinity=sorted(os.sched_getaffinity(0)),
++                threads=torch.get_num_threads(),
++                interop=torch.get_num_interop_threads(),
++                versions={
+                     k: version(k)
+                     for k in ("torch", "torchvision", "torchlens", "Pillow", "numpy")
+                 },
+-                "env": {
++                env={
+                     k: os.getenv(k)
+                     for k in (
+                         "CUDA_VISIBLE_DEVICES",
+@@ -318,32 +317,32 @@
+                         "NUMEXPR_NUM_THREADS",
+                     )
+                 },
+-            },
++            ),
+         )
+         save(
+             out / "configuration.json",
+-            {
+-                "batch": BATCH,
+-                "warmup": WARM,
+-                "steps": STEPS,
+-                "repeats": REPEATS,
+-                "resident_steps": 1200,
+-                "workers": WORKERS,
+-                "prefetch": 2,
+-                "pin_memory": True,
+-                "persistent": False,
+-                "drop_last": True,
+-                "shuffle": True,
+-                "subset_seed": 42,
+-                "shuffle_seeds": list(range(42, 47)),
+-                "model_seed": data["seed"],
+-                "lr": data["lr"],
+-                "model": str(reset()[0]),
+-                "precision": torch.get_float32_matmul_precision(),
+-                "tf32": torch.backends.cudnn.allow_tf32,
+-                "optimizer": "Adam",
+-                "loss": "cross_entropy",
+-            },
++            dict(
++                batch=BATCH,
++                warmup=WARM,
++                steps=STEPS,
++                repeats=REPEATS,
++                resident_steps=1200,
++                workers=WORKERS,
++                prefetch=2,
++                pin_memory=True,
++                persistent=False,
++                drop_last=True,
++                shuffle=True,
++                subset_seed=42,
++                shuffle_seeds=list(range(42, 47)),
++                model_seed=data["seed"],
++                lr=data["lr"],
++                model=str(reset()[0]),
++                precision=torch.get_float32_matmul_precision(),
++                tf32=torch.backends.cudnn.allow_tf32,
++                optimizer="Adam",
++                loss="cross_entropy",
++            ),
+         )
+         validation(out, shared, local, reset, uuid)
+     elif mode == "measure":
+--- a/src/utils/exp8_dataset.py
++++ b/src/utils/exp8_dataset.py
+@@ -68,23 +68,23 @@
+         with Image.open(shared / file) as image:
+             image.load()
+             sizes.add(image.size)
+-    return {
+-        "shared": str(shared.resolve()),
+-        "local": str(local),
+-        "shared_mount": filesystem(shared),
+-        "local_mount": filesystem(local),
+-        "free_bytes": free,
+-        "stage_s": duration,
+-        "image_bytes": volume,
+-        "copied_bytes": volume
++    return dict(
++        shared=str(shared.resolve()),
++        local=str(local),
++        shared_mount=filesystem(shared),
++        local_mount=filesystem(local),
++        free_bytes=free,
++        stage_s=duration,
++        image_bytes=volume,
++        copied_bytes=volume
+         + sum(
+             (shared / name).stat().st_size
+             for name in ("subset.csv", "categories_places365.txt")
+         ),
+-        "files": len(dataset),
+-        "unique_hashes": len({r["sha256"] for r in dataset.rows}),
+-        "sizes": sorted(sizes),
+-        "transform": str(dataset.transform),
+-        "classes": len(set(dataset.targets)),
+-        "verified": True,
+-    }
++        files=len(dataset),
++        unique_hashes=len({r["sha256"] for r in dataset.rows}),
++        sizes=sorted(sizes),
++        transform=str(dataset.transform),
++        classes=len(set(dataset.targets)),
++        verified=True,
++    )
+--- a/src/utils/exp8_monitor.py
++++ b/src/utils/exp8_monitor.py
+@@ -18,14 +18,14 @@
+ 
+ 
+ def memory(pids):
+-    return {
+-        "pss_mib": sum(
++    return dict(
++        pss_mib=sum(
+             int(fields(Path(f"/proc/{pid}/smaps_rollup"))["Pss"]) for pid in pids
+         )
+         / 1024,
+-        "available_mib": int(fields(Path("/proc/meminfo"))["MemAvailable"]) / 1024,
+-        "shm_free_mib": shutil.disk_usage("/dev/shm").free / 2**20,
+-    }
++        available_mib=int(fields(Path("/proc/meminfo"))["MemAvailable"]) / 1024,
++        shm_free_mib=shutil.disk_usage("/dev/shm").free / 2**20,
++    )
+ 
+ 
+ def snapshot(pid):
+@@ -33,13 +33,13 @@
+     stat = (path / "stat").read_text().rsplit(")", 1)[1].split()
+     status = fields(path / "status")
+     io = fields(path / "io")
+-    return {
+-        "ticks": int(stat[11]) + int(stat[12]),
+-        "rchar": int(io["rchar"]),
+-        "read_bytes": int(io["read_bytes"]),
+-        "voluntary": int(status["voluntary_ctxt_switches"]),
+-        "involuntary": int(status["nonvoluntary_ctxt_switches"]),
+-    }
++    return dict(
++        ticks=int(stat[11]) + int(stat[12]),
++        rchar=int(io["rchar"]),
++        read_bytes=int(io["read_bytes"]),
++        voluntary=int(status["voluntary_ctxt_switches"]),
++        involuntary=int(status["nonvoluntary_ctxt_switches"]),
++    )
+ 
+ 
+ class Monitor:
