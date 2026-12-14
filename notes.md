@@ -1,1 +1,0 @@
-Todo: Notebook in Englisch übersetzen.

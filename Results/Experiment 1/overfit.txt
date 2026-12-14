@@ -1,0 +1,8 @@
+Loss before:  5.9398
+Loss after: 5.8955
+
+Step   1 | Loss 5.8502 | Correct 0/4
+Step  10 | Loss 5.2610 | Correct 1/4
+Step  25 | Loss 2.7755 | Correct 1/4
+Step  50 | Loss 1.3927 | Correct 1/4
+Step 100 | Loss 0.7823 | Correct 4/4

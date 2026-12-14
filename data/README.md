@@ -1,8 +1,5 @@
-# Places365-Standard dataset
+# SmallViT inputs
 
-Place the extracted 256 × 256 training and validation images and the official
-Places365-Standard file lists under `data/places365/` for `mc2.ipynb`. The notebook
-uses torchvision's `Places365` loader with `small=True` and `download=False`.
+I use Places365-Standard at 256 × 256 pixels. I keep the official file lists and the image directories `data_256_standard/` and `val_256/` together under `data/places365/`. On Calculon, I can set `PLACES365_ROOT` to the corresponding shared directory. I disable automatic downloads.
 
-The training and validation image directories are `data_256_standard/` and
-`val_256/` inside the dataset directory. Git ignores the dataset directory.
+I keep the original initial weights and the transformed batches of 4 and 64 images in `inputs.pt`. This file contains image data, so I keep it in the private project.

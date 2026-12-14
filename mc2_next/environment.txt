@@ -1,7 +1,0 @@
-Python >=3.11
-Benchmark: torch (CUDA-Build auf Calculon)
-Daten: torchvision passend zu torch
-Graphen: torchlens, torchview, Graphviz
-Bericht: Jupyter, pandas, matplotlib
-Optional 1: wandb
-Nach Einrichtung echte Versionen mit python -m pip freeze > requirements-lock.txt sichern.

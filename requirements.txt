@@ -1,0 +1,18 @@
+# Python 3.11+
+# On Calculon, install matching CUDA builds of torch and torchvision first.
+torch
+torchvision
+
+# Graph rendering also requires the Graphviz system executable (dot).
+graphviz
+torchview
+torchlens==3.0.3
+
+# Notebooks and reports
+jupyter
+ipython
+matplotlib
+pandas
+
+# Uncomment for Optional Experiment 1.
+# wandb
