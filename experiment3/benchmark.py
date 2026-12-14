@@ -10,6 +10,7 @@ parser.add_argument('--threads',type=int,default=4)
 parser.add_argument('--steps',type=int,default=100)
 parser.add_argument('--warmup',type=int,default=15)
 parser.add_argument('--out',type=Path,required=True)
+parser.add_argument("--repeats", type=int, default=10)
 a=parser.parse_args()
 assert min(a.threads,a.steps,a.warmup)>0
 gpu=a.device=='cuda'
@@ -69,7 +70,7 @@ for b in (4,64):
         return loss.detach()
     def measure(kind,fn):
         times=[]
-        for rep in range(3):
+        for rep in range(a.repeats):
             if kind=='step': reset()
             for _ in range(a.warmup): fn()
             sync()
