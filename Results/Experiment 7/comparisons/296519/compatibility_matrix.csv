@@ -1,0 +1,13 @@
+batch,requested,observed,forward,backward,correctness,status,fallback,FP32,reason
+4,manual,manual,True,True,pass,supported,False,True,—
+4,auto,efficient,True,True,pass,supported,False,True,—
+4,math,math,True,True,pass,supported,False,True,—
+4,flash,none,False,N/A,untested,unsupported,N/A,False,Requires Half or BFloat16
+4,efficient,efficient,True,True,pass,supported,False,True,—
+4,cudnn,none,False,N/A,untested,unsupported,N/A,False,Requires Half or BFloat16
+4096,manual,manual,True,True,pass,supported,False,True,—
+4096,auto,efficient,True,True,pass,supported,False,True,—
+4096,math,math,True,True,pass,supported,False,True,—
+4096,flash,none,False,N/A,untested,unsupported,N/A,False,Requires Half or BFloat16
+4096,efficient,efficient,True,True,pass,supported,False,True,—
+4096,cudnn,none,False,N/A,untested,unsupported,N/A,False,Requires Half or BFloat16
