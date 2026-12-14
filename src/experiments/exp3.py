@@ -7,6 +7,7 @@ import platform
 import random
 import statistics
 import time
+from importlib.metadata import version
 from pathlib import Path
 
 import torch
@@ -25,7 +26,8 @@ def main():
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--repeats", type=int, default=10)
     args = parser.parse_args()
-    assert min(args.threads, args.steps, args.warmup) > 0
+    if min(args.threads, args.steps, args.warmup) < 1 or args.repeats < 3:
+        parser.error("Expected positive values and at least three repetitions.")
     is_cuda = args.device == "cuda"
     if is_cuda and not torch.cuda.is_available():
         raise RuntimeError("No GPU is available. CPU fallback is disabled.")
@@ -66,6 +68,11 @@ def main():
         )
 
     metadata = dict(
+        repeats=args.repeats,
+        profile_steps=5,
+        torchvision=version("torchvision"),
+        implementation="manual_eager",
+        phase_clock="cuda_events" if is_cuda else "perf_counter",
         device=str(device),
         cpu=cpu_name(),
         node=platform.node(),
@@ -93,6 +100,11 @@ def main():
             k: os.getenv("SLURM_" + k)
             for k in [
                 "JOB_ID",
+                "JOB_ACCOUNT",
+                "CLUSTER_NAME",
+                "JOB_QOS",
+                "NTASKS",
+                "GPUS_ON_NODE",
                 "CPUS_PER_TASK",
                 "JOB_GPUS",
                 "MEM_PER_NODE",
@@ -105,6 +117,9 @@ def main():
         properties = torch.cuda.get_device_properties(device)
         metadata.update(
             gpu=properties.name,
+            capability=torch.cuda.get_device_capability(device),
+            device_count=torch.cuda.device_count(),
+            cudnn=torch.backends.cudnn.version(),
             vram_bytes=properties.total_memory,
             visible=os.getenv("CUDA_VISIBLE_DEVICES"),
         )
@@ -130,7 +145,8 @@ def main():
             load_weights(model, data["weights"])
             model = model.float().to(device).train()
             assert all(
-                parameter.device == x.device == y.device == device
+                parameter.dtype == torch.float32
+                and parameter.device == x.device == y.device == device
                 for parameter in model.parameters()
             )
             optimizer = torch.optim.Adam(model.parameters(), lr=data["lr"])
@@ -157,6 +173,8 @@ def main():
                     last_result = operation()
                 sync()
                 ms = (time.perf_counter() - start_time) * 1000 / args.steps
+                allocated = torch.cuda.max_memory_allocated(device) if is_cuda else None
+                reserved = torch.cuda.max_memory_reserved(device) if is_cuda else None
                 if kind == "step" and not torch.isfinite(last_result):
                     raise ValueError("The loss is not finite.")
                 times.append(ms)
@@ -169,12 +187,8 @@ def main():
                         images=batch_size * args.steps,
                         ms=ms,
                         images_s=batch_size * 1000 / ms,
-                        allocated_peak=torch.cuda.max_memory_allocated()
-                        if is_cuda
-                        else None,
-                        reserved_peak=torch.cuda.max_memory_reserved()
-                        if is_cuda
-                        else None,
+                        allocated_peak=allocated,
+                        reserved_peak=reserved,
                     )
                 )
             rates = [1000 * batch_size / duration for duration in times]
@@ -260,6 +274,56 @@ def main():
                     for k, v in kernels.items()
                 ],
             )
+
+        # I time individual phases in fresh runs so their clocks do not affect throughput.
+        phases = []
+        for repetition in range(args.repeats):
+            reset()
+            for _ in range(args.warmup):
+                step()
+            sync()
+            if is_cuda:
+                stamps = [
+                    torch.cuda.Event(enable_timing=True) for _ in range(4 * args.steps)
+                ]
+                for stamp in stamps:
+                    stamp.record()
+                sync()
+
+                def mark(index, stamps=stamps):
+                    stamps[index].record()
+            else:
+                stamps = [0.0] * (4 * args.steps)
+
+                def mark(index, stamps=stamps):
+                    stamps[index] = time.perf_counter()
+
+            for index in range(args.steps):
+                offset = 4 * index
+                optimizer.zero_grad(set_to_none=True)
+                mark(offset)
+                loss = torch.nn.functional.cross_entropy(model(x), y)
+                mark(offset + 1)
+                loss.backward()
+                mark(offset + 2)
+                optimizer.step()
+                mark(offset + 3)
+            sync()
+            if not torch.isfinite(loss):
+                raise ValueError("Nonfinite phase timing loss.")
+            for index in range(args.steps):
+                row = dict(batch=batch_size, rep=repetition + 1, step=index + 1)
+                for phase, name in enumerate(
+                    ("forward_loss_ms", "backward_ms", "optimizer_ms")
+                ):
+                    start = 4 * index + phase
+                    first, last = stamps[start : start + 2]
+                    row[name] = (
+                        first.elapsed_time(last) if is_cuda else (last - first) * 1000
+                    )
+                phases.append(row)
+            del loss, mark, stamps
+        save_csv(f"phases_{batch_size}.csv", phases)
     (output_dir / "DONE").touch()
 
 

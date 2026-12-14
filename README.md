@@ -8,7 +8,7 @@ I want to find out how batch size, hardware, and profiling affect the performanc
 |---|---|
 | [1 · SmallViT](Experiment%201/experiment_1.ipynb) | I follow an image through manual multi-head self-attention and check training, validation, and checkpoint loading on the CPU. |
 | [2 · CPU profiling](Experiment%202/experiment_2.ipynb) | I compare step time and throughput and trace costly operations back to the Torchview graph. |
-| [3 · CPU and GPU](Experiment%203/experiment_3.ipynb) | I have a CPU baseline. I still need the GPU run to calculate speedup. |
+| [3 · CPU and GPU](Experiment%203/experiment_3.ipynb) | I ran the CPU and GPU benchmarks on Calculon and saved the measurements, traces, and speedup plots. My interpretation is still open. |
 | [4 · Profiling overhead](Experiment%204/experiment_4.ipynb) | I compared four modes on the CPU. The GPU comparison is still open. |
 | [5 · Batch size](Experiment%205/experiment_5.ipynb) | I have the benchmark loop. I still need to measure throughput and GPU utilization. |
 | [6 · Compilation](Experiment%206/experiment_6.ipynb) | I plan to find out when compilation pays off. |
@@ -54,6 +54,6 @@ squeue -u "$USER"
 
 I store plots, tables, traces, checkpoints, and Slurm logs under `Results/Experiment N/`. I keep the archived CPU runs in `cpu/` for Experiment 3 and `cpu_batch4/` and `cpu_batch64/` for Experiment 4. I use a separate directory for each new run and check for `DONE` before analyzing script output.
 
-For Experiment 3, I pair `run-cpu-ID/` and `run-gpu-ID/` by job ID and use the same code revision for both. New runs default to ten repetitions. The archived CPU run has three. I exclude new run directories, logs, and the dataset from Git and review the results I include before submission.
+For Experiment 3, I compare Calculon jobs `run-cpu-408485/` and `run-gpu-296455/` with matching source hashes and ten repetitions. I set the CPU job to 8,000 MiB for four cores and use its own Python 3.12.3 environment. The GPU job uses 8 GiB. I keep the three-repetition local baseline separate. I exclude new run directories, logs, and the dataset from Git and review the results I include before submission.
 
 I kept the serialized weights and recorded traces intact. I map legacy checkpoint keys in `smallvit.py` and earlier CPU table headers in `results.py`. Historical paths in the run metadata describe the original environment.
