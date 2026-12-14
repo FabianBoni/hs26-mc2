@@ -1,7 +1,11 @@
+import gc
+import inspect
 import json
+import random
 import statistics
 import time
 from importlib.metadata import version
+from pathlib import Path
 
 import torch
 import torchlens as tl
@@ -55,18 +59,33 @@ def warmup(model, x, mode, device, seed, repetitions):
     sync(device)
 
 
+def host_memory():
+    status = Path("/proc/self/status")
+    if not status.exists():
+        return {}
+    return {
+        line.split(":")[0]: int(line.split()[1]) / 1024
+        for line in status.read_text().splitlines()
+        if line.startswith(("VmRSS:", "VmHWM:"))
+    }
+
+
 def measure(model, x, mode, device, seed, steps):
     is_cuda = device == "cuda"
+    rss = host_memory().get("VmRSS")
     sync(device)
     if is_cuda:
         torch.cuda.reset_peak_memory_stats()
-    # Synchronize only at the window boundaries to retain asynchronous execution.
+        allocated = torch.cuda.memory_allocated() / 1024**2
+        reserved = torch.cuda.memory_reserved() / 1024**2
+    # I synchronize at the window boundaries to include all queued work.
     start = time.perf_counter()
     for _ in range(steps):
         result = execute_forward(model, x, mode, device, seed)
         del result
     sync(device)
     elapsed = time.perf_counter() - start
+    host = host_memory()
     duration_ms = elapsed / steps * 1000
     throughput = len(x) * steps / elapsed
     if is_cuda:
@@ -83,6 +102,11 @@ def measure(model, x, mode, device, seed, steps):
         "elapsed_s": elapsed,
         "duration_ms": duration_ms,
         "images_s": throughput,
+        "start_allocated_mib": allocated if is_cuda else None,
+        "start_reserved_mib": reserved if is_cuda else None,
+        "rss_start_mib": rss,
+        "rss_end_mib": host.get("VmRSS"),
+        "process_hwm_mib": host.get("VmHWM"),
         "peak_allocated_mib": peak_allocated,
         "peak_reserved_mib": peak_reserved,
     }
@@ -90,51 +114,82 @@ def measure(model, x, mode, device, seed, steps):
 
 def export_torchlens(model, x, device, seed, output_dir):
     trace = execute_forward(model, x, "torchlens", device, seed)
-    layers = trace.layers.to_pandas()
-    layers = layers[
-        [
+    for name, records in (("layers", trace.layers), ("operations", trace.ops)):
+        frame = records.to_pandas()
+        columns = [
             "layer_label",
             "func_name",
+            "module",
             "shape",
             "dtype",
-            "module",
-            "num_params",
+            "param_shapes",
             "flops_forward",
             "activation_memory",
         ]
-    ].copy()
-    layers["memory_kib"] = layers["activation_memory"] / 1024
-    layers.to_csv(output_dir / "torchlens_layers.csv", index=False)
-    operations = trace.ops.to_pandas()
-    operations = operations[
-        [
-            "layer_label",
-            "func_name",
-            "module",
-            "shape",
-            "flops_forward",
-            "activation_memory",
-            "func_duration",
-            "has_saved_activation",
+        if name == "operations":
+            columns += [
+                "label",
+                "input_shapes",
+                "func_duration",
+                "has_saved_activation",
+            ]
+        else:
+            columns += ["num_params"]
+        table = frame[columns].copy()
+        table["parents"] = [json.dumps(list(r.parents)) for r in records]
+        table["saved_device"] = [
+            str(r.out.device) if r.has_saved_activation else None for r in records
         ]
-    ].copy()
-    operations["host_duration_ms"] = operations["func_duration"] * 1000
-    operations["memory_kib"] = operations["activation_memory"] / 1024
-    operations.to_csv(output_dir / "torchlens_operations.csv", index=False)
-    from contextlib import chdir
+        table["memory_kib"] = table.activation_memory / 1024
+        if name == "operations":
+            table["host_duration_ms"] = table.func_duration * 1000
+        else:
+            shapes = dict(zip(table.layer_label, table["shape"]))
+            table["input_shapes"] = [
+                [shapes[parent] for parent in r.parents] for r in records
+            ]
+        table.to_csv(output_dir / f"torchlens_{name}.csv", index=False)
+    info = dict(
+        layers=len(trace.layers),
+        operations=len(trace.ops),
+        batch=len(x),
+        saved=sum(bool(r.has_saved_activation) for r in trace.layers),
+        trace_api=str(inspect.signature(tl.trace)),
+        capture_api=str(inspect.signature(tl.options.CaptureOptions)),
+    )
+    (output_dir / "capture.json").write_text(json.dumps(info, indent=2))
+    (output_dir / "torchlens_summary.txt").write_text(str(trace))
 
-    with chdir(output_dir):
-        graph = trace.draw(
-            graph="forward",
-            show_edge_shapes=True,
-            show_module_paths=True,
-            show_legend=True,
-            renderer="graphviz",
-        )
-    graph.save(output_dir / "torchlens_graph.svg")
-    graph.save(output_dir / "torchlens_graph.pdf")
-    (output_dir / "torchlens_summary.txt").write_text(str(trace), encoding="utf-8")
-    del trace
+
+def diagnostics(model, x, device, seed, output_dir):
+    for mode in ("baseline", "torchlens"):
+        warmup(model, x, mode, device, seed, 3)
+        with create_profiler("basic", device) as profiler:
+            with torch.profiler.record_function("diagnostic_" + mode):
+                for _ in range(3):
+                    result = execute_forward(model, x, mode, device, seed)
+                    del result
+                sync(device)
+        profiler.export_chrome_trace(str(output_dir / f"diagnostic_{mode}.json"))
+        del profiler
+
+
+def verify(model, x, device, seed):
+    outputs = []
+
+    def check(module, inputs, output):
+        assert not module.training and not torch.is_grad_enabled()
+        assert output.device == x.device and output.dtype == torch.float32
+        outputs.append(output.detach().clone())
+
+    with model.register_forward_hook(check):
+        for mode in MODES:
+            result = execute_forward(model, x, mode, device, seed)
+            del result
+            torch.testing.assert_close(outputs[-1], outputs[0])
+    if len(outputs) != len(MODES):
+        raise RuntimeError("Expected one forward per mode.")
+    return [float((v - outputs[0]).abs().max()) for v in outputs]
 
 
 def export_profiler(model, x, mode, device, seed, output_dir):
@@ -183,7 +238,16 @@ def summarize(rows):
                 "batch_size": selected[0]["batch_size"],
                 "repetitions": len(selected),
                 "steps_per_run": selected[0]["steps"],
+                "elapsed_s": sum(row["elapsed_s"] for row in selected),
+                "overhead_ms": mean_time - baseline_mean,
+                "slowdown": mean_time / baseline_mean,
                 "mean_ms": mean_time,
+                **{
+                    "mean_" + key: statistics.mean(values)
+                    if (values := [r[key] for r in selected if r[key] is not None])
+                    else None
+                    for key in ("rss_start_mib", "rss_end_mib")
+                },
                 "sd_ms": statistics.stdev(times),
                 "median_ms": statistics.median(times),
                 "mean_images_s": statistics.mean(rates),
@@ -213,7 +277,29 @@ def run(args, data, reset, output_dir):
     model.eval()
     x, labels = resident(data, batch_size, device)
     del labels
+    initial_weights = {k: v.cpu().clone() for k, v in model.state_dict().items()}
+    original = x.cpu().clone()
+    cpuinfo = Path("/proc/cpuinfo")
     config = {
+        "cpu_model": next(
+            (
+                line.split(":", 1)[1].strip()
+                for line in cpuinfo.read_text().splitlines()
+                if line.startswith("model name")
+            ),
+            None,
+        )
+        if cpuinfo.exists()
+        else None,
+        "max_abs_output_error_by_mode": dict(
+            zip(MODES, verify(model, x, device, seed))
+        ),
+        "input_shape": list(x.shape),
+        "execution": "eager, manual attention",
+        "detach_saved_activations": True,
+        "window_policy": "rotate order, reseed, collect garbage, clear CUDA cache, warm up, collect garbage, synchronize, reset peaks, time, synchronize",
+        "details": {"record_shapes": True, "with_stack": True},
+        "profile_memory": False,
         "experiment": 4,
         "device": device,
         "batch_size": batch_size,
@@ -243,34 +329,47 @@ def run(args, data, reset, output_dir):
     print(f"Batch size: {batch_size}")
     print(f"TorchLens: {version('torchlens')}")
     rows = []
-    for mode in MODES:
-        print(f"\nMode: {mode}")
-        print("Starting warm-up ...")
-        warmup(model, x, mode, device, seed, args.warmup)
-        for repetition in range(args.repeats):
+    for repetition in range(args.repeats):
+        offset = repetition % len(MODES)
+        for position, mode in enumerate(MODES[offset:] + MODES[:offset], 1):
+            random.seed(seed)
+            torch.manual_seed(seed)
+            gc.collect()
+            if device == "cuda":
+                torch.cuda.empty_cache()
+            warmup(model, x, mode, device, seed, args.warmup)
+            gc.collect()
             result = measure(model, x, mode, device, seed, args.steps)
-            result["repetition"] = repetition + 1
+            result.update(repetition=repetition + 1, position=position)
             rows.append(result)
-            print(
-                f"Run {repetition + 1}/{args.repeats} | "
-                f"Time: {result['duration_ms']:.4f} ms | "
-                f"Throughput: {result['images_s']:.2f} images/s"
-            )
-        write_csv(output_dir / "runs.csv", rows)
+            print(mode, repetition + 1, result["duration_ms"], "ms")
+    torch.testing.assert_close(x.cpu(), original, rtol=0, atol=0)
+    for key, value in model.state_dict().items():
+        torch.testing.assert_close(value.cpu(), initial_weights[key], rtol=0, atol=0)
     summary = summarize(rows)
-    write_csv(output_dir / "summary.csv", summary)
-    print("\nSummary")
-    for result in summary:
-        print(
-            f"{result['mode']:<20} | "
-            f"{result['mean_ms']:>10.4f} ms | "
-            f"Overhead: {result['overhead_pct']:>10.2f} %"
+    baseline = summary[0]["mean_ms"]
+    for row in rows:
+        t = row["duration_ms"]
+        row.update(
+            overhead_ms=t - baseline,
+            overhead_pct=overhead_pct(t, baseline),
+            slowdown=t / baseline,
         )
-    # Rendering and trace export must stay outside the timing window.
+    for filename, records in (("runs", rows), ("summary", summary)):
+        write_csv(
+            output_dir / f"{filename}.csv",
+            [{k: "N/A" if v is None else v for k, v in row.items()} for row in records],
+        )
     if args.trace:
-        print("\nExporting the TorchLens graph ...")
         export_torchlens(model, x, device, seed, output_dir)
+        if len(x) != 4:
+            inspection = output_dir / "batch4"
+            inspection.mkdir()
+            export_torchlens(
+                model, resident(data, 4, device)[0], device, seed, inspection
+            )
         for mode in ("basic", "shapes_stacks"):
-            print(f"Exporting profiler trace: {mode}")
             export_profiler(model, x, mode, device, seed, output_dir)
-    print("\nExperiment 4 complete.")
+        if device == "cuda":
+            diagnostics(model, x, device, seed, output_dir)
+    print("Experiment 4 complete.")

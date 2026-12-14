@@ -1,0 +1,5 @@
+device,batch,layers,operations,saved,location,activation_KiB
+CPU,4,25,23,25,cpu,1227.65625
+CPU,64,25,23,25,cpu,19642.5
+GPU,4,25,23,25,cuda:0,1227.65625
+GPU,64,25,23,25,cuda:0,19642.5

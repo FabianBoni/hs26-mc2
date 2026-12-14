@@ -9,7 +9,7 @@ I want to find out how batch size, hardware, and profiling affect the performanc
 | [1 · SmallViT](Experiment%201/experiment_1.ipynb) | I follow an image through manual multi-head self-attention and check training, validation, and checkpoint loading on the CPU. |
 | [2 · CPU profiling](Experiment%202/experiment_2.ipynb) | I compare step time and throughput and trace costly operations back to the Torchview graph. |
 | [3 · CPU and GPU](Experiment%203/experiment_3.ipynb) | I ran the CPU and GPU benchmarks on Calculon and saved the measurements, traces, and speedup plots. My interpretation is still open. |
-| [4 · Profiling overhead](Experiment%204/experiment_4.ipynb) | I compared four modes on the CPU. The GPU comparison is still open. |
+| [4 · Profiling overhead](Experiment%204/experiment_4.ipynb) | I compare four profiling modes on the Calculon CPU and GPU alongside my local CPU measurements. |
 | [5 · Batch size](Experiment%205/experiment_5.ipynb) | I have the benchmark loop. I still need to measure throughput and GPU utilization. |
 | [6 · Compilation](Experiment%206/experiment_6.ipynb) | I plan to find out when compilation pays off. |
 | [7 · SDPA](Experiment%207/experiment_7.ipynb) | I plan to compare attention backends and their effect on a full training step. |
@@ -45,10 +45,26 @@ I need a CUDA-enabled PyTorch build with profiler support and CUPTI. My scripts 
 ```bash
 export VENV="$VIRTUAL_ENV"
 bash cluster/submit.sh exp3
-bash cluster/submit.sh exp4 --batches 64 --trace
 bash cluster/submit.sh exp5 --batches 4 64 --trace
 squeue -u "$USER"
 ```
+
+### Experiment 4 on Calculon
+
+I use the two existing Experiment 3 environments and a separate package directory in the Experiment 4 project root. I check the validation log and CUDA trace before submitting the full jobs. I use the default account, the debug and performance GPU partitions and the cpu-daily CPU partition.
+
+```bash
+export VENV="$HOME/envs/hs26-mc2-exp3"
+mkdir -p "Results/Experiment 4"
+python3 -m venv --without-pip .overlay
+echo "$VENV/lib/python3.12/site-packages" > .overlay/lib/python3.12/site-packages/base.pth
+"$VENV/bin/python" -m pip --python .overlay/bin/python install torchlens==3.0.3 pandas==3.1.2
+sbatch -M cluster --partition=debug cluster/exp4.sh validate
+sbatch -M calc-cpu cluster/exp4_cpu.sh
+sbatch -M cluster cluster/exp4.sh
+```
+
+I copy the run directories back to `Results/Experiment 4/` and select them in the notebook. I render graphs locally from the layer tables with Graphviz. I keep the complete run folders outside Git and the combined measurements in `comparisons/`.
 
 ## Results and compatibility
 
