@@ -1,0 +1,40 @@
+{
+  "repeats": 10,
+  "profile_steps": 5,
+  "torchvision": "0.29.2",
+  "implementation": "manual_eager",
+  "phase_clock": "perf_counter",
+  "device": "cpu",
+  "cpu": "Intel(R) Core(TM) Ultra 7 155H",
+  "node": "fabian-vghhxx",
+  "python": "3.14.10",
+  "torch": "2.15.0+cu132",
+  "cuda": "13.2",
+  "threads": 4,
+  "precision": "highest",
+  "dtype": "float32",
+  "autocast": false,
+  "seed": 42,
+  "lr": 0.001,
+  "warmup": 15,
+  "steps": 100,
+  "optimizer": "Adam",
+  "hashes": {
+    "smallvit.py": "f688c810852ab4c6fe449bb6996585e74c8fd3dd6e4fee75c3dc0f2fd08ec29e",
+    "inputs.pt": "be7735a05fc686cbdf67ff29c4451ef1e35d7dcfbe74af7bf31c46ad82dfa103",
+    "benchmark.py": "caef25c2464892e0ba667c3695740cbaa8fc9890a424aba4dbd772594b1db929"
+  },
+  "slurm": {
+    "JOB_ID": null,
+    "JOB_ACCOUNT": null,
+    "CLUSTER_NAME": null,
+    "JOB_QOS": null,
+    "NTASKS": null,
+    "GPUS_ON_NODE": null,
+    "CPUS_PER_TASK": null,
+    "JOB_GPUS": null,
+    "MEM_PER_NODE": null,
+    "JOB_PARTITION": null,
+    "JOB_NODELIST": null
+  }
+}

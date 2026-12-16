@@ -1,0 +1,42 @@
+{
+  "args": {
+    "experiment": "exp4",
+    "run": true,
+    "source": "../experiment3",
+    "device": "cpu",
+    "batches": [
+      64
+    ],
+    "steps": 5,
+    "warmup": 3,
+    "repeats": 3,
+    "threads": 4,
+    "trace": true,
+    "out": "results/exp4_cpu_test"
+  },
+  "versions": {
+    "torch": "2.15.0",
+    "torchvision": "0.29.2",
+    "torchlens": "3.0.3"
+  },
+  "python": "3.14.10",
+  "host": "fabian-vghhxx",
+  "cpu": "x86_64",
+  "threads": 4,
+  "seed": 42,
+  "lr": 0.001,
+  "cuda": "13.2",
+  "precision": "highest",
+  "slurm": {
+    "JOB_ID": null,
+    "CPUS_PER_TASK": null,
+    "JOB_GPUS": null,
+    "JOB_PARTITION": null,
+    "MEM_PER_NODE": null,
+    "NTASKS": null
+  },
+  "hashes": {
+    "inputs.pt": "be7735a05fc686cbdf67ff29c4451ef1e35d7dcfbe74af7bf31c46ad82dfa103",
+    "smallvit.py": "541ab3201b5a1ebb8f3c32d54188475acc29993bb8ae8e3695714420a9338bbf"
+  }
+}

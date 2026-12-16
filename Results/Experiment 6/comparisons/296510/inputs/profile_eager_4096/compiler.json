@@ -1,0 +1,10 @@
+{
+  "unique_graphs": 0,
+  "graph_breaks": 0,
+  "generated_kernels": 0,
+  "pre_fusion_nodes": 0,
+  "counters": {
+    "stats": {},
+    "graph_break": {}
+  }
+}

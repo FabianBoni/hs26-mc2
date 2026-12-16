@@ -1,0 +1,48 @@
+{
+    "cpu_model": "AMD Ryzen Threadripper PRO 5955WX 16-Cores",
+    "max_abs_output_error_by_mode": {
+        "baseline": 0.0,
+        "basic": 0.0,
+        "shapes_stacks": 0.0,
+        "torchlens": 0.0
+    },
+    "input_shape": [
+        64,
+        3,
+        64,
+        64
+    ],
+    "execution": "eager, manual attention",
+    "detach_saved_activations": true,
+    "window_policy": "rotate order, reseed, collect garbage, clear CUDA cache, warm up, collect garbage, synchronize, reset peaks, time, synchronize",
+    "details": {
+        "record_shapes": true,
+        "with_stack": true
+    },
+    "profile_memory": false,
+    "experiment": 4,
+    "device": "cuda",
+    "batch_size": 64,
+    "seed": 42,
+    "torch_version": "2.11.0+cu128",
+    "torchlens_version": "3.0.3",
+    "precision": "FP32",
+    "model_mode": "eval",
+    "gradients": false,
+    "warmup": 3,
+    "steps": 5,
+    "repeats": 3,
+    "modes": [
+        "baseline",
+        "basic",
+        "shapes_stacks",
+        "torchlens"
+    ],
+    "torchlens_saved_activations": "all",
+    "torchlens_save_grads": false,
+    "torchlens_timing": "instrumented host time",
+    "timing_source": "time.perf_counter",
+    "profiler_lifecycle": "one capture per forward",
+    "rendering_included": false,
+    "export_included": false
+}

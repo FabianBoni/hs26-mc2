@@ -1,0 +1,43 @@
+{
+  "job": "296520",
+  "node": "calc-g-004",
+  "gpu": "NVIDIA GeForce RTX 2080 Ti",
+  "uuid": "GPU-a234230f-35e9-afa4-34cf-e913dfa2cdae",
+  "capacity_mib": 10835.3125,
+  "python": "3.12.3",
+  "cuda": "12.8",
+  "cudnn": 91900,
+  "cpu": "AMD Ryzen Threadripper PRO 5955WX 16-Cores",
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    30,
+    31
+  ],
+  "threads": 1,
+  "interop": 1,
+  "versions": {
+    "torch": "2.11.0+cu128",
+    "torchvision": "0.26.0+cu128",
+    "torchlens": "3.0.3",
+    "Pillow": "13.0.0",
+    "numpy": "2.5.4"
+  },
+  "env": {
+    "CUDA_VISIBLE_DEVICES": "0",
+    "SLURM_CPUS_PER_TASK": "12",
+    "SLURM_MEM_PER_NODE": "28672",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1"
+  }
+}

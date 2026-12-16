@@ -1,0 +1,58 @@
+[
+  {
+    "id": 1,
+    "op": "Q",
+    "shapes": [
+      [
+        4,
+        2,
+        64,
+        8
+      ]
+    ],
+    "parents": []
+  },
+  {
+    "id": 2,
+    "op": "K",
+    "shapes": [
+      [
+        4,
+        2,
+        64,
+        8
+      ]
+    ],
+    "parents": []
+  },
+  {
+    "id": 3,
+    "op": "V",
+    "shapes": [
+      [
+        4,
+        2,
+        64,
+        8
+      ]
+    ],
+    "parents": []
+  },
+  {
+    "id": 0,
+    "op": "ScaledDotProductEfficientAttentionBackward0",
+    "shapes": [
+      [
+        4,
+        2,
+        64,
+        8
+      ]
+    ],
+    "parents": [
+      1,
+      2,
+      3
+    ]
+  }
+]

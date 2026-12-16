@@ -1,0 +1,30 @@
+{
+  "device": "cpu",
+  "cpu": "Intel(R) Core(TM) Ultra 7 155H",
+  "node": "fabian-vghhxx",
+  "python": "3.14.10",
+  "torch": "2.15.0+cu132",
+  "cuda": "13.2",
+  "threads": 4,
+  "precision": "highest",
+  "dtype": "float32",
+  "autocast": false,
+  "seed": 42,
+  "lr": 0.001,
+  "warmup": 15,
+  "steps": 100,
+  "optimizer": "Adam",
+  "hashes": {
+    "smallvit.py": "541ab3201b5a1ebb8f3c32d54188475acc29993bb8ae8e3695714420a9338bbf",
+    "inputs.pt": "be7735a05fc686cbdf67ff29c4451ef1e35d7dcfbe74af7bf31c46ad82dfa103",
+    "benchmark.py": "ce116a5e8d3e47f5d05bbcbd69e3eb100a83455680ec9b42ef3a1eb83e27df51"
+  },
+  "slurm": {
+    "JOB_ID": null,
+    "CPUS_PER_TASK": null,
+    "JOB_GPUS": null,
+    "MEM_PER_NODE": null,
+    "JOB_PARTITION": null,
+    "JOB_NODELIST": null
+  }
+}

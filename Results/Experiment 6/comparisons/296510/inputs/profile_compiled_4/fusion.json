@@ -1,0 +1,48 @@
+{
+  "fusion_rounds": [
+    "completed fusion round (1/10): fused 19 nodes into 16 nodes",
+    "completed fusion round (2/10): fused 16 nodes into 16 nodes",
+    "completed fusion round (1/10): fused 35 nodes into 34 nodes",
+    "completed fusion round (2/10): fused 34 nodes into 34 nodes"
+  ],
+  "generated": [
+    "triton_per_fused__softmax_amax_div_mul_sub_view_4",
+    "triton_per_fused__softmax_backward_data_div_view_6",
+    "triton_per_fused_mean_view_6",
+    "triton_per_fused_sum_4",
+    "triton_poi_fused__unsafe_view_add_1",
+    "triton_poi_fused__unsafe_view_clone_transpose_view_5",
+    "triton_poi_fused__unsafe_view_clone_transpose_view_7",
+    "triton_poi_fused_add_sum_view_8",
+    "triton_poi_fused_add_view_10",
+    "triton_poi_fused_addmm_clone_transpose_view_2",
+    "triton_poi_fused_addmm_clone_transpose_view_3",
+    "triton_poi_fused_clone_im2col_transpose_0",
+    "triton_poi_fused_clone_transpose_view_3",
+    "triton_poi_fused_clone_transpose_view_5",
+    "triton_poi_fused_div_expand_unsqueeze_view_1",
+    "triton_poi_fused_sum_0",
+    "triton_red_fused_add_sum_view_9",
+    "triton_red_fused_sum_2"
+  ],
+  "observed": [
+    "triton_per_fused__softmax_amax_div_mul_sub_view_4",
+    "triton_per_fused__softmax_backward_data_div_view_6",
+    "triton_per_fused_mean_view_6",
+    "triton_per_fused_sum_4",
+    "triton_poi_fused__unsafe_view_add_1",
+    "triton_poi_fused__unsafe_view_clone_transpose_view_5",
+    "triton_poi_fused__unsafe_view_clone_transpose_view_7",
+    "triton_poi_fused_add_sum_view_8",
+    "triton_poi_fused_add_view_10",
+    "triton_poi_fused_addmm_clone_transpose_view_2",
+    "triton_poi_fused_addmm_clone_transpose_view_3",
+    "triton_poi_fused_clone_im2col_transpose_0",
+    "triton_poi_fused_clone_transpose_view_3",
+    "triton_poi_fused_clone_transpose_view_5",
+    "triton_poi_fused_div_expand_unsqueeze_view_1",
+    "triton_poi_fused_sum_0",
+    "triton_red_fused_add_sum_view_9",
+    "triton_red_fused_sum_2"
+  ]
+}

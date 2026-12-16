@@ -1,0 +1,4 @@
+/home2/fabian_boni_students_fhnw/envs/hs26-mc2-exp3/lib/python3.12/site-packages/torch/profiler/profiler.py:224: UserWarning: Warning: Profiler clears events at the end of each cycle.Only events from the current cycle will be reported.To keep events across cycles, set acc_events=True.
+  _warn_once(
+[W1214 17:42:43.326635981 CPUAllocator.cpp:245] Memory block of unknown size was allocated before the profiling started, profiler results will not include the deallocation event
+ERROR:2026-12-14 17:42:43 1829336:1829336 DeviceProperties.cpp:48] gpuGetDeviceCount failed with code 35

@@ -1,0 +1,2 @@
+JobID|JobName|State|ExitCode|NodeList|Elapsed|AllocTRES
+408517|vit-exp4-cpu|COMPLETED|0:0|calc-c-001|00:00:34|billing=5,cpu=4,mem=8000M,node=1

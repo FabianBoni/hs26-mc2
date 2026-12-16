@@ -1,0 +1,16 @@
+# Technical status of Experiments 1–8
+
+I completed the eight [mandatory experiments](../../resources/assignment.md) and the final reflection. I formulated the hypotheses in 1 and 2 retrospectively. I did not undertake the optional extensions.
+
+| Report | Evidence and findings | Limits of the comparison |
+|---|---|---|
+| [1 · Training](../../Experiment%201/experiment_1.ipynb) | I classified all four training examples correctly and reloaded the best checkpoint. The separate seeded CPU check recorded finite losses and gradients for all 13 parameter tensors over 101 updates. | I scaled images to [0, 1] without channel standardization. The original matmul setting and complete checkpoint accuracy series were unavailable. I now read detached metrics at epoch boundaries. |
+| [2 · CPU profiling](../../Experiment%202/experiment_2.ipynb) | I compared batches 4 and 64 with four threads, annotated the forward graph and reconstructed self and inclusive times by operator and shape from both traces. | I report variability from a separate repeat because I retained only the original medians. |
+| [3 · CPU and GPU](../../Experiment%203/experiment_3.ipynb) | I compared resident training, transfers, operators and kernel timelines in jobs 408485 and 296455. The CPU was faster at both batch sizes. | I used different nodes and could not locate a crossover. |
+| [4 · Profiling overhead](../../Experiment%204/experiment_4.ipynb) | I compared four forward-pass modes at batch 64 in jobs 408517 and 296464. Instrumentation increased elapsed time. | The host processors differed. TorchLens host timings and native GPU events measure different intervals. |
+| [5 · Batch size](../../Experiment%205/experiment_5.ipynb) | In job 296504 I measured the highest resident throughput at batch 4,096. I also compared memory, utilization and kernel gaps. | Four sizes do not establish an optimum. Sampled utilization cannot resolve individual kernels. |
+| [6 · Compilation](../../Experiment%206/experiment_6.ipynb) | I verified numerical agreement and compared startup, steady state, kernel counts and fusion in job 296510. | I estimated break-even from measured step times. I did not repeat cold starts independently. |
+| [7 · SDPA](../../Experiment%207/experiment_7.ipynb) | In job 296519 I checked outputs and gradients and measured attention and training separately. Automatic dispatch used the efficient backend. | Flash and cuDNN were unavailable for these FP32 cases. Isolated timings only approximate the fraction of a complete step. |
+| [8 · Input delivery](../../Experiment%208/experiment_8.ipynb) | I evaluated all six hypotheses using five windows per condition, worker and storage comparisons, native traces and paired TorchLens operations from [job 296520](completion.md). | I could not isolate cold reads, worker initialization or subprocess activity. I used steps 2–6 for comparable GPU copy records. |
+
+I keep the raw runs and private inputs locally. The [report verification procedure](../../README.md) checks the archived tables, representative traces and compressed diagnostics and runs each report without Places365 or Calculon. The original CPU runs for 1 and 2 predate the standalone scripts. New runs write to separate directories.

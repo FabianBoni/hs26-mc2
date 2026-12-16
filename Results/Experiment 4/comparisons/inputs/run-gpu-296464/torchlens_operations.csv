@@ -1,0 +1,24 @@
+layer_label,func_name,module,shape,dtype,param_shapes,flops_forward,activation_memory,label,input_shapes,func_duration,has_saved_activation,parents,saved_device,memory_kib,host_duration_ms
+unfold_1_1,unfold,,"(64, 192, 64)",torch.float32,[],0,3145728,unfold_1_1:1,"(torch.Size([64, 3, 64, 64]),)",0.0005857944488525391,True,"[""input_1""]",cuda:0,3072.0,0.5857944488525391
+transpose_1_2,transpose,,"(64, 64, 192)",torch.float32,[],0,3145728,transpose_1_2:1,"(torch.Size([64, 192, 64]),)",9.5367431640625e-06,True,"[""unfold_1_1""]",cuda:0,3072.0,0.0095367431640625
+linear_1_3,linear,projection:1,"(64, 64, 16)",torch.float32,"[(16, 192), (16,)]",25231360,262144,linear_1_3:1,"(torch.Size([64, 64, 192]),)",7.414817810058594e-05,True,"[""transpose_1_2""]",cuda:0,256.0,0.07414817810058594
+add_1_4,__add__,,"(64, 64, 16)",torch.float32,"[(64, 16)]",65536,262144,add_1_4:1,"(torch.Size([64, 64, 16]),)",2.5987625122070312e-05,True,"[""linear_1_3""]",cuda:0,256.0,0.025987625122070312
+linear_2_5,linear,query:1,"(64, 64, 16)",torch.float32,"[(16, 16), (16,)]",2162688,262144,linear_2_5:1,"(torch.Size([64, 64, 16]),)",4.57763671875e-05,True,"[""add_1_4""]",cuda:0,256.0,0.0457763671875
+unflatten_1_6,unflatten,,"(64, 64, 2, 8)",torch.float32,[],0,262144,unflatten_1_6:1,"(torch.Size([64, 64, 16]),)",1.1920928955078125e-05,True,"[""linear_2_5""]",cuda:0,256.0,0.011920928955078125
+transpose_2_7,transpose,,"(64, 2, 64, 8)",torch.float32,[],0,262144,transpose_2_7:1,"(torch.Size([64, 64, 2, 8]),)",9.298324584960938e-06,True,"[""unflatten_1_6""]",cuda:0,256.0,0.009298324584960938
+linear_3_8,linear,key:1,"(64, 64, 16)",torch.float32,"[(16, 16), (16,)]",2162688,262144,linear_3_8:1,"(torch.Size([64, 64, 16]),)",4.363059997558594e-05,True,"[""add_1_4""]",cuda:0,256.0,0.04363059997558594
+unflatten_2_9,unflatten,,"(64, 64, 2, 8)",torch.float32,[],0,262144,unflatten_2_9:1,"(torch.Size([64, 64, 16]),)",1.1682510375976562e-05,True,"[""linear_3_8""]",cuda:0,256.0,0.011682510375976562
+transpose_3_10,transpose,,"(64, 2, 64, 8)",torch.float32,[],0,262144,transpose_3_10:1,"(torch.Size([64, 64, 2, 8]),)",9.5367431640625e-06,True,"[""unflatten_2_9""]",cuda:0,256.0,0.0095367431640625
+transpose_4_11,transpose,,"(64, 2, 8, 64)",torch.float32,[],0,262144,transpose_4_11:1,"(torch.Size([64, 2, 64, 8]),)",8.58306884765625e-06,True,"[""transpose_3_10""]",cuda:0,256.0,0.00858306884765625
+matmul_1_12,__matmul__,,"(64, 2, 64, 64)",torch.float32,[],8388608,2097152,matmul_1_12:1,"(torch.Size([64, 2, 64, 8]), torch.Size([64, 2, 8, 64]))",7.915496826171875e-05,True,"[""transpose_2_7"", ""transpose_4_11""]",cuda:0,2048.0,0.07915496826171875
+truediv_1_13,__truediv__,,"(64, 2, 64, 64)",torch.float32,[],524288,2097152,truediv_1_13:1,"(torch.Size([64, 2, 64, 64]),)",2.7894973754882812e-05,True,"[""matmul_1_12""]",cuda:0,2048.0,0.027894973754882812
+softmax_1_14,softmax,,"(64, 2, 64, 64)",torch.float32,[],2621440,2097152,softmax_1_14:1,"(torch.Size([64, 2, 64, 64]),)",2.4080276489257812e-05,True,"[""truediv_1_13""]",cuda:0,2048.0,0.024080276489257812
+linear_4_15,linear,value:1,"(64, 64, 16)",torch.float32,"[(16, 16), (16,)]",2162688,262144,linear_4_15:1,"(torch.Size([64, 64, 16]),)",4.4345855712890625e-05,True,"[""add_1_4""]",cuda:0,256.0,0.044345855712890625
+unflatten_3_16,unflatten,,"(64, 64, 2, 8)",torch.float32,[],0,262144,unflatten_3_16:1,"(torch.Size([64, 64, 16]),)",1.1444091796875e-05,True,"[""linear_4_15""]",cuda:0,256.0,0.011444091796875
+transpose_5_17,transpose,,"(64, 2, 64, 8)",torch.float32,[],0,262144,transpose_5_17:1,"(torch.Size([64, 64, 2, 8]),)",9.298324584960938e-06,True,"[""unflatten_3_16""]",cuda:0,256.0,0.009298324584960938
+matmul_2_18,__matmul__,,"(64, 2, 64, 8)",torch.float32,[],8388608,262144,matmul_2_18:1,"(torch.Size([64, 2, 64, 64]), torch.Size([64, 2, 64, 8]))",5.9604644775390625e-05,True,"[""softmax_1_14"", ""transpose_5_17""]",cuda:0,256.0,0.059604644775390625
+transpose_6_19,transpose,,"(64, 64, 2, 8)",torch.float32,[],0,262144,transpose_6_19:1,"(torch.Size([64, 2, 64, 8]),)",9.059906005859375e-06,True,"[""matmul_2_18""]",cuda:0,256.0,0.009059906005859375
+flatten_1_20,flatten,,"(64, 64, 16)",torch.float32,[],0,262144,flatten_1_20:1,"(torch.Size([64, 64, 2, 8]),)",0.00016069412231445312,True,"[""transpose_6_19""]",cuda:0,256.0,0.16069412231445312
+linear_5_21,linear,output_projection:1,"(64, 64, 16)",torch.float32,"[(16, 16), (16,)]",2162688,262144,linear_5_21:1,"(torch.Size([64, 64, 16]),)",4.4345855712890625e-05,True,"[""flatten_1_20""]",cuda:0,256.0,0.044345855712890625
+mean_1_22,mean,,"(64, 16)",torch.float32,[],65536,4096,mean_1_22:1,"(torch.Size([64, 64, 16]),)",3.0279159545898438e-05,True,"[""linear_5_21""]",cuda:0,4.0,0.030279159545898438
+linear_6_23,linear,classifier:1,"(64, 365)",torch.float32,"[(365, 16), (365,)]",770880,93440,linear_6_23:1,"(torch.Size([64, 16]),)",0.00010013580322265625,True,"[""mean_1_22""]",cuda:0,91.25,0.10013580322265625

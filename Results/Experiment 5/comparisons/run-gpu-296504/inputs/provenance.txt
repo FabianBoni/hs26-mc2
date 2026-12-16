@@ -1,0 +1,17 @@
+f66dc371515fec93b83910e1279ab3650e10217b
+ M "Experiment 5/experiment_5.ipynb"
+ M src/experiments/exp5.py
+?? cluster/exp5.sh
+?? src/utils/exp5_inputs.py
+?? src/utils/gpu_samples.py
+0a8c36f0f3ebf793274693f6c2818d28a2238faad1242aaf01c4a81681c17e29  src/experiments/exp5.py
+93a20eee63100948220a7a8d4745e39fca6ebe5582fa1c9a82fe50ca31d2c129  src/utils/benchmarking.py
+f688c810852ab4c6fe449bb6996585e74c8fd3dd6e4fee75c3dc0f2fd08ec29e  src/utils/smallvit.py
+f6ceb54ccf5e5264dc7e0814527417082f9bbd4909fb2f5f635cd927720e5cdf  src/utils/paths.py
+053a2bf79e012e5f1eef776332197c89e4984d077a459c0a2f60d44572bcd6f3  src/utils/gpu_samples.py
+8df891ac491148afcf59be1e21be3d34fbb5f5e7de79b0845b3cdabe7b02c074  src/utils/exp5_inputs.py
+1293e627ee8b0ffff480bd0cdc8e570336cbd99b650b63c821c2e8cf67460b33  src/utils/data_loading.py
+cc092b7c63e5e3b15755c43862cb387ae755bcb9d56dc83d593cd94ea5bc4aea  cluster/exp5.sh
+be7735a05fc686cbdf67ff29c4451ef1e35d7dcfbe74af7bf31c46ad82dfa103  data/inputs.pt
+07d648cb3f4527a1d5304d7aa03c5dd224a5757788623415fca8ddecbd9f1ce2  data/places.pt
+5cc4266e869bf0ea401ea8b9ca3d7211ff24e164a61cdd5c9f283339453ce739  hyp

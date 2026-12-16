@@ -1,0 +1,161 @@
+Trace smallvit_1: SmallViT, 25 layers, 23 ops, NaN/Inf not checked
+  model     6 submodules, 11,405 params in 13 tensors
+  captured  661 ms (641 ms of it logging), seed 54161766
+  graph     feedforward, with branching, no conditional branching
+  saved     25 of 25 layer outputs, 902 KiB
+  more      .summary()  .modules  .layers  .ops  .params  .output_layers
+
+(model: torch.nn.modules.module.Module | collections.abc.Callable[..., Any], inputs: str | torch.Tensor | list[Any] | tuple[Any, ...] | None = None, *extra_positional: Any, input_kwargs: dict[Any, Any] | None = None, capture: torchlens.options.CaptureOptions | None = None, save: collections.abc.Callable[[torchlens._ir.predicate.RecordContext], bool | torchlens.recording._types.CaptureSpec | None | torchlens._ir.predicate.RetroactiveCaptureDecision] | torchlens._selection.selector_base.BaseSelector | str | list[Any] | tuple[Any, ...] | None | torchlens._deprecations.MissingType = MISSING, intervene: collections.abc.Callable[[Any], torchlens.intervention._types.InterventionDecision | torchlens.intervention._types.Edit | collections.abc.Callable[..., Any] | None] | None = None, stop_after: Any | None = None, storage: torchlens.options.StorageOptions | None = None, facets: list[collections.abc.Callable[[Any], dict[str, Any]]] | tuple[collections.abc.Callable[[Any], dict[str, Any]], ...] | None | torchlens._deprecations.MissingType = MISSING, narrate: Any | None = None, episode: torchlens._episode_spec.EpisodeOptions | None = None, chunk_paths: collections.abc.Iterable[Any] | None | torchlens._deprecations.MissingType = MISSING, backend: Literal['torch', 'mlx', 'jax', 'tinygrad', 'paddle', 'tf', 'fake'] | str | None = None, input_shape: Any | None = None, on_zero_fire: str | torchlens._deprecations.MissingType = MISSING, **forward_kwargs: Any) -> torchlens._data_classes.trace.Trace
+(input_transform: 'Callable[[Any], Any] | None | MissingType' = MISSING, save_raw_input: 'str | bool | MissingType' = MISSING, batch_render: 'str | MissingType' = MISSING, output_transform: 'Callable[[Any], Any] | None | MissingType' = MISSING, save_transformed_output: 'str | bool | MissingType' = MISSING, layer_visualizers: 'Mapping[Any, Callable[..., Any]] | None | MissingType' = MISSING, save_visualizations: 'bool | MissingType' = MISSING, keep_orphans: 'bool | MissingType' = MISSING, output_device: 'OutputDeviceLiteral | MissingType' = MISSING, save_args: 'bool | MissingType' = MISSING, save_grads: 'bool | str | list[Any] | Callable[[Any], Any] | None | MissingType' = MISSING, capture_tensor_grad_hooks: 'bool | MissingType' = MISSING, save_source_context: 'bool | MissingType' = MISSING, save_rng: 'bool | MissingType' = MISSING, seed: 'int | None | MissingType' = MISSING, source_context_lines: 'int | MissingType' = MISSING, optimizer: 'Any | MissingType' = MISSING, compute_input_output_distances: 'bool | MissingType' = MISSING, detach_saved_activations: 'bool | MissingType' = MISSING, recurrence_detection: 'bool | MissingType' = MISSING, replayable: 'bool | MissingType' = MISSING, capture_container_structure: 'bool | MissingType' = MISSING, hooks: 'Any | MissingType' = MISSING, unwrap_when_done: 'bool | MissingType' = MISSING, verbose: 'bool | MissingType' = MISSING, backward_ready: 'bool | MissingType' = MISSING, inference_only: 'bool | MissingType' = MISSING, carry_state: 'bool | MissingType' = MISSING, name: 'str | None | MissingType' = MISSING, cache: 'bool | MissingType' = MISSING, cache_dir: 'str | Path | None | MissingType' = MISSING, jax_control_flow: "Literal['reject', 'unroll', 'region'] | MissingType" = MISSING, jax_max_control_flow_unroll: 'int | MissingType' = MISSING, module_identity_mode: 'str | None | MissingType' = MISSING, payload_policy: 'str | None | MissingType' = MISSING, emit_nvtx: 'bool | MissingType' = MISSING, measure_python_peak_memory: 'bool | MissingType' = MISSING, save_budget: 'SaveBudgetOption | MissingType' = MISSING, distributed_witness: 'str | MissingType' = MISSING, on_nonfinite: 'OnNonfiniteLiteral | MissingType' = MISSING, *, track_device_memory: 'bool | MissingType' = MISSING, structure_only: 'bool | MissingType' = MISSING, log_injections: 'bool | MissingType' = MISSING, measure_host_peak_memory: 'bool | MissingType' = MISSING, activation_transform: '_ActivationPostfunc | None | MissingType' = MISSING, grad_transform: '_GradientPostfunc | None | MissingType' = MISSING, save_raw_activations: 'bool | MissingType' = MISSING, save_raw_grads: 'bool | MissingType' = MISSING, save_mode: 'SaveMode | MissingType' = MISSING, reconstruction_ready: 'bool | MissingType' = MISSING, lookback: 'int | MissingType' = MISSING, lookback_payload_policy: 'str | MissingType' = MISSING, grouping: 'str | MissingType' = MISSING, jax_static_argnums: 'int | Sequence[int] | None | MissingType' = MISSING, grad_options: 'Any | None | MissingType' = MISSING, chunk_size: 'int | None | MissingType' = MISSING, aten_ops: "bool | Literal['values'] | MissingType" = MISSING) -> 'None'
+
+SmallViT | input (4, 3, 64, 64) float32
+view: hybrid, all 23 ops
+name (type)                  output          params    (%)  fwd flops
+---------------------------------------------------------------------
+unfold_1                     (4, 192, 64)         -      -          0
+transpose_1                  (4, 64, 192)         -      -          0
+projection (Linear)          (4, 64, 16)       3.1k  27.1%       1.6M
+add_1                        (4, 64, 16)          -      -       4.1k
+query (Linear)               (4, 64, 16)        272   2.4%     135.2k
+unflatten_1                  (4, 64, 2, 8)        -      -          0
+transpose_2                  (4, 2, 64, 8)        -      -          0
+key (Linear)                 (4, 64, 16)        272   2.4%     135.2k
+unflatten_2                  (4, 64, 2, 8)        -      -          0
+transpose_3                  (4, 2, 64, 8)        -      -          0
+transpose_4                  (4, 2, 8, 64)        -      -          0
+matmul_1                     (4, 2, 64, 64)       -      -     524.3k
+truediv_1                    (4, 2, 64, 64)       -      -      32.8k
+softmax_1                    (4, 2, 64, 64)       -      -     163.8k
+value (Linear)               (4, 64, 16)        272   2.4%     135.2k
+unflatten_3                  (4, 64, 2, 8)        -      -          0
+transpose_5                  (4, 2, 64, 8)        -      -          0
+matmul_2                     (4, 2, 64, 8)        -      -     524.3k
+transpose_6                  (4, 64, 2, 8)        -      -          0
+flatten_1                    (4, 64, 16)          -      -          0
+output_projection (Linear)  (4, 64, 16)        272   2.4%     135.2k
+mean_1                       (4, 16)              -      -       4.1k
+classifier (Linear)       (4, 365)          6.2k  54.4%      48.2k
+positions [never ran]       -                 1.0k   9.0%          -
+---------------------------------------------------------------------
+Params   11,405 declared | trainable 11,405 (100%) | size 44.6 KiB
+Compute  3.4M FLOPs fwd (fma=2) | 1.6M MACs | 23/23 ops known
+Memory   forward peak unavailable (not measured: a CPU peak resets the process-wide resident high-water mark (VmHWM, ru_maxrss); pass CaptureOptions(measure_host_peak_memory=True) to measure it) | activations at capture 1.20 MiB, retained now 1.20 MiB
+Graph    23 ops, 24 rows shown | 25 tracked tensor rows
+Capture  torch | complete | no NaN/Inf (exact)
+Legend   1 MAC = 2 FLOPs
+more     result.details() | view='compute' for per-row MACs | docs/reference/summary.md
+LayerAccessor: 25 layers (23 ops, 1 input, 1 output)
+  Layer input_1: float32 [4, 3, 64, 64] on cpu, min 0.003922 max 1.000 mean 0.4003 sd 0.2438
+  Layer unfold_1: float32 [4, 192, 64] on cpu, min 0.003922 max 1.000 mean 0.4003 sd 0.2438
+  Layer transpose_1: float32 [4, 64, 192] on cpu, min 0.003922 max 1.000 mean 0.4003 sd 0.2438
+  Layer linear_1: float32 [4, 64, 16] on cpu, min -1.138 max 0.8096 mean -0.04184 sd 0.2429
+  Layer add_1: float32 [4, 64, 16] on cpu, min -3.172 max 3.224 mean -0.04944 sd 1.038
+  ... and 20 more
+  more      .head()  .search()  .to_pandas()
+
+['layer_label', 'short_layer_label', 'layer_type', 'type_index', 'step_index', 'ordinal_index', 'raw_index', 'num_passes', 'source_trace', 'func', 'func_name', 'func_qualname', 'is_inplace', 'grad_fn_class_name', 'grad_fn_class_qualname', 'grad_fn_object_id', 'grad_fn_handle', 'grad_fn', 'arg_names', 'num_args_total', 'num_pos_args', 'num_kwargs', 'in_multi_output', 'multi_output_index', 'multi_output_name', 'shape', 'transformed_out_shape', 'dtype', 'dtype_ref', 'transformed_out_dtype', 'device_ref', 'backend_address', 'resolver_status', 'activation_memory', 'transformed_activation_memory', 'transformed_out', 'autograd_memory', 'total_autograd_memory', 'num_autograd_tensors', 'output_device', 'visualizer_path', 'activation_transform', 'annotations', 'is_edited', 'detach_saved_activations', 'save_grads', 'transformed_grad', 'transformed_grad_shape', 'transformed_grad_dtype', 'transformed_gradient_memory', 'flops_forward', 'flops_backward', '_param_barcodes', '_param_logs', 'param_shapes', 'num_params', 'num_params_trainable', 'num_params_frozen', 'total_param_memory', 'equivalence_class', 'equivalent_ops', 'is_input', 'input_was_parameter', 'is_output', 'is_final_output', 'is_buffer', 'address', 'buffer_source', 'buffer_write_kind', 'buffer_value_changed', 'buffer_replay_validated', 'buffer_source_func_name', 'has_input_ancestor', 'io_role', 'buffer_pass', 'is_internal_source', 'is_internal_sink', 'is_terminal_bool', 'is_scalar_bool', 'bool_value', 'in_conditionals', 'terminal_bool_for', 'is_in_conditional_body', 'conditional_role_stacks', 'conditional_branch_stack_ops', 'conditional_arm_children', 'conditional_entry_children', 'conditional_then_children', 'conditional_elif_children', 'conditional_else_children', 'module', 'modules', 'output_of_modules', 'output_of_module_calls', 'is_atomic_module', 'func_config', 'ops', 'call_labels']
+
+       layer_label    func_name           shape          dtype  \
+0          input_1         none  (4, 3, 64, 64)  torch.float32   
+1       unfold_1_1       unfold    (4, 192, 64)  torch.float32   
+2    transpose_1_2    transpose    (4, 64, 192)  torch.float32   
+3       linear_1_3       linear     (4, 64, 16)  torch.float32   
+4          add_1_4      __add__     (4, 64, 16)  torch.float32   
+5       linear_2_5       linear     (4, 64, 16)  torch.float32   
+6    unflatten_1_6    unflatten   (4, 64, 2, 8)  torch.float32   
+7    transpose_2_7    transpose   (4, 2, 64, 8)  torch.float32   
+8       linear_3_8       linear     (4, 64, 16)  torch.float32   
+9    unflatten_2_9    unflatten   (4, 64, 2, 8)  torch.float32   
+10  transpose_3_10    transpose   (4, 2, 64, 8)  torch.float32   
+11  transpose_4_11    transpose   (4, 2, 8, 64)  torch.float32   
+12     matmul_1_12   __matmul__  (4, 2, 64, 64)  torch.float32   
+13    truediv_1_13  __truediv__  (4, 2, 64, 64)  torch.float32   
+14    softmax_1_14      softmax  (4, 2, 64, 64)  torch.float32   
+15     linear_4_15       linear     (4, 64, 16)  torch.float32   
+16  unflatten_3_16    unflatten   (4, 64, 2, 8)  torch.float32   
+17  transpose_5_17    transpose   (4, 2, 64, 8)  torch.float32   
+18     matmul_2_18   __matmul__   (4, 2, 64, 8)  torch.float32   
+19  transpose_6_19    transpose   (4, 64, 2, 8)  torch.float32   
+20    flatten_1_20      flatten     (4, 64, 16)  torch.float32   
+21     linear_5_21       linear     (4, 64, 16)  torch.float32   
+22       mean_1_22         mean         (4, 16)  torch.float32   
+23     linear_6_23       linear        (4, 365)  torch.float32   
+24        output_1         none        (4, 365)  torch.float32   
+
+                  module  num_params  flops_forward  activation_memory  
+0                    NaN           0            0.0             196608  
+1                    NaN           0            0.0             196608  
+2                    NaN           0            0.0             196608  
+3           projection:1        3088      1576960.0              16384  
+4                    NaN        1024         4096.0              16384  
+5                query:1         272       135168.0              16384  
+6                    NaN           0            0.0              16384  
+7                    NaN           0            0.0              16384  
+8                  key:1         272       135168.0              16384  
+9                    NaN           0            0.0              16384  
+10                   NaN           0            0.0              16384  
+11                   NaN           0            0.0              16384  
+12                   NaN           0       524288.0             131072  
+13                   NaN           0        32768.0             131072  
+14                   NaN           0       163840.0             131072  
+15               value:1         272       135168.0              16384  
+16                   NaN           0            0.0              16384  
+17                   NaN           0            0.0              16384  
+18                   NaN           0       524288.0              16384  
+19                   NaN           0            0.0              16384  
+20                   NaN           0            0.0              16384  
+21  output_projection:1         272       135168.0              16384  
+22                   NaN           0         4096.0                256  
+23       classifier:1        6205        48180.0               5840  
+24                   NaN           0            NaN               5840  
+['_label_raw', '_layer_label_raw', 'raw_label', 'step_index', 'raw_index', 'ordinal_index', 'source_trace', '_tracing_finished', '_construction_done', 'label', 'short_label', 'layer_label', 'short_layer_label', 'type', 'type_index', 'pass_number', 'num_passes', 'lookup_keys', 'out', 'has_saved_activation', 'output_device', 'activation_transform', 'annotations', 'edits', 'is_edited', 'detach_saved_activations', 'has_saved_args', 'saved_args', 'saved_kwargs', 'args_template', 'kwargs_template', 'input_ops', 'input_activations', 'input_shapes', 'input_dtypes', 'input_memory', 'num_inputs', 'shape', 'transformed_out_shape', 'dtype', 'dtype_ref', 'transformed_out_dtype', 'device_ref', 'backend_address', 'resolver_status', 'activation_memory', 'transformed_activation_memory', 'visualizer_path', 'bytes_delta_at_call', 'bytes_peak_at_call', 'transformed_out', 'autograd_memory', 'num_autograd_tensors', 'has_out_variations', 'out_versions_by_child', 'grad', 'transformed_grad', 'save_grads', 'has_grad', 'grad_shape', 'transformed_grad_shape', 'grad_dtype', 'transformed_grad_dtype', 'gradient_memory', 'transformed_gradient_memory', 'func', 'func_id', 'func_call_id', 'func_name', 'func_qualname', 'code_context', 'var_names', 'arg_expressions', 'func_duration', 'flops_forward', 'flops_backward', 'func_rng_states', 'func_autocast_state', 'arg_names', 'num_args_total', 'num_pos_args', 'num_kwargs', 'non_tensor_pos_args', 'non_tensor_kwargs', 'func_non_tensor_args', 'is_inplace', 'grad_fn_class_name', 'grad_fn_class_qualname', 'grad_fn_object_id', 'grad_fn_handle', 'grad_fn', 'in_multi_output', 'multi_output_index', 'multi_output_name', 'container_path', 'container_spec', 'is_transform', 'transform_kind', 'transform_chain', 'transform_config', 'transform_fn_name', 'transform_fn_qualname', 'transform_fn_source', 'unattributed_tensor_args', 'dropped_edge_tensor_args', 'parent_params', '_param_barcodes', 'parent_param_ops', '_param_logs', 'param_shapes', 'num_params', 'num_params_trainable', 'num_params_frozen', 'param_memory', 'equivalence_class', 'equivalent_ops', 'recurrent_ops', 'site_key', 'injection_provenance', 'episode_step', 'tl_authored_root', 'parents', 'parent_arg_positions', '_edge_uses', 'edge_substitutions', 'edge_replacement_stamps', 'root_ancestors', 'children', 'has_children', 'is_input', 'input_was_parameter', 'has_input_ancestor', 'input_ancestors', 'min_distance_from_input', 'max_distance_from_input', 'is_output', 'is_output_parent', 'is_final_output', 'has_output_descendant', 'output_descendants', 'is_orphan', 'io_role', 'min_distance_to_output', 'max_distance_to_output', 'is_buffer', 'is_constant', 'address', 'buffer_pass', 'buffer_source', 'buffer_write_kind', 'buffer_value_changed', 'buffer_replay_validated', 'buffer_source_func_name', 'is_internal_source', 'is_internally_initialized', 'has_internal_source_ancestor', 'internal_source_parents', 'internal_source_ancestors', 'is_internal_sink', 'is_terminal_bool', 'is_terminal_conditional_bool', 'conditional_context_kind', 'conditional_wrapper_kind', 'terminal_conditional_id', 'is_scalar_bool', 'bool_value', 'in_conditionals', 'terminal_bool_for', 'is_in_conditional_body', 'conditional_branch_stack', 'conditional_branch_depth', 'conditional_entry_children', 'conditional_then_children', 'conditional_elif_children', 'conditional_else_children', 'conditional_arm_children', 'module', '_address_normalized', 'modules', 'fx_qualpath', 'fx_call_index', 'module_call_stack', 'input_to_module_calls', 'module_entry_arg_keys', 'output_of_modules', 'output_of_module_calls', 'is_module_output', 'is_atomic_module', 'atomic_module_call', 'func_config']
+
+       layer_label                module           shape  flops_forward  \
+11     matmul_1_12                  None  (4, 2, 64, 64)         524288   
+2       linear_1_3          projection:1     (4, 64, 16)        1576960   
+0       unfold_1_1                  None    (4, 192, 64)              0   
+12    truediv_1_13                  None  (4, 2, 64, 64)          32768   
+13    softmax_1_14                  None  (4, 2, 64, 64)         163840   
+4       linear_2_5               query:1     (4, 64, 16)         135168   
+21       mean_1_22                  None         (4, 16)           4096   
+17     matmul_2_18                  None   (4, 2, 64, 8)         524288   
+7       linear_3_8                 key:1     (4, 64, 16)         135168   
+14     linear_4_15               value:1     (4, 64, 16)         135168   
+19    flatten_1_20                  None     (4, 64, 16)              0   
+20     linear_5_21  output_projection:1     (4, 64, 16)         135168   
+22     linear_6_23       classifier:1        (4, 365)          48180   
+1    transpose_1_2                  None    (4, 64, 192)              0   
+3          add_1_4                  None     (4, 64, 16)           4096   
+5    unflatten_1_6                  None   (4, 64, 2, 8)              0   
+10  transpose_4_11                  None   (4, 2, 8, 64)              0   
+6    transpose_2_7                  None   (4, 2, 64, 8)              0   
+8    unflatten_2_9                  None   (4, 64, 2, 8)              0   
+9   transpose_3_10                  None   (4, 2, 64, 8)              0   
+15  unflatten_3_16                  None   (4, 64, 2, 8)              0   
+16  transpose_5_17                  None   (4, 2, 64, 8)              0   
+18  transpose_6_19                  None   (4, 64, 2, 8)              0   
+
+    memory_kib  duration_ms  
+11  128.000000     7.502079  
+2    16.000000     2.552748  
+0   192.000000     2.180338  
+12  128.000000     1.919985  
+13  128.000000     1.418829  
+4    16.000000     0.903845  
+21    0.250000     0.826120  
+17   16.000000     0.597954  
+7    16.000000     0.293732  
+14   16.000000     0.222683  
+19   16.000000     0.190496  
+20   16.000000     0.181913  
+22    5.703125     0.177622  
+1   192.000000     0.144958  
+3    16.000000     0.139236  
+5    16.000000     0.138760  
+10   16.000000     0.090599  
+6    16.000000     0.075579  
+8    16.000000     0.072718  
+9    16.000000     0.068903  
+15   16.000000     0.068426  
+16   16.000000     0.063419  
+18   16.000000     0.055075  

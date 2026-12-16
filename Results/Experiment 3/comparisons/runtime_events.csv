@@ -1,0 +1,7 @@
+Batch size,Event,Count,Mean (µs),Accumulated (ms)
+4,Host launch,340,14.342876470588237,4.876578
+4,Host synchronization,2,8.857,0.017713999999999997
+4,GPU kernel,340,4.735917647058823,1.610212
+64,Host launch,640,9.680040625,6.195226
+64,Host synchronization,2,6.9385,0.013877
+64,GPU kernel,639,8.25329420970266,5.273854999999999

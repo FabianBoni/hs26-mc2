@@ -1,0 +1,26 @@
+layer_label,func_name,shape,dtype,module,num_params,flops_forward,activation_memory,memory_kib
+input_1,none,"(64, 3, 64, 64)",torch.float32,,0,0.0,3145728,3072.0
+unfold_1_1,unfold,"(64, 192, 64)",torch.float32,,0,0.0,3145728,3072.0
+transpose_1_2,transpose,"(64, 64, 192)",torch.float32,,0,0.0,3145728,3072.0
+linear_1_3,linear,"(64, 64, 16)",torch.float32,projection:1,3088,25231360.0,262144,256.0
+add_1_4,__add__,"(64, 64, 16)",torch.float32,,1024,65536.0,262144,256.0
+linear_2_5,linear,"(64, 64, 16)",torch.float32,query:1,272,2162688.0,262144,256.0
+unflatten_1_6,unflatten,"(64, 64, 2, 8)",torch.float32,,0,0.0,262144,256.0
+transpose_2_7,transpose,"(64, 2, 64, 8)",torch.float32,,0,0.0,262144,256.0
+linear_3_8,linear,"(64, 64, 16)",torch.float32,key:1,272,2162688.0,262144,256.0
+unflatten_2_9,unflatten,"(64, 64, 2, 8)",torch.float32,,0,0.0,262144,256.0
+transpose_3_10,transpose,"(64, 2, 64, 8)",torch.float32,,0,0.0,262144,256.0
+transpose_4_11,transpose,"(64, 2, 8, 64)",torch.float32,,0,0.0,262144,256.0
+matmul_1_12,__matmul__,"(64, 2, 64, 64)",torch.float32,,0,8388608.0,2097152,2048.0
+truediv_1_13,__truediv__,"(64, 2, 64, 64)",torch.float32,,0,524288.0,2097152,2048.0
+softmax_1_14,softmax,"(64, 2, 64, 64)",torch.float32,,0,2621440.0,2097152,2048.0
+linear_4_15,linear,"(64, 64, 16)",torch.float32,value:1,272,2162688.0,262144,256.0
+unflatten_3_16,unflatten,"(64, 64, 2, 8)",torch.float32,,0,0.0,262144,256.0
+transpose_5_17,transpose,"(64, 2, 64, 8)",torch.float32,,0,0.0,262144,256.0
+matmul_2_18,__matmul__,"(64, 2, 64, 8)",torch.float32,,0,8388608.0,262144,256.0
+transpose_6_19,transpose,"(64, 64, 2, 8)",torch.float32,,0,0.0,262144,256.0
+flatten_1_20,flatten,"(64, 64, 16)",torch.float32,,0,0.0,262144,256.0
+linear_5_21,linear,"(64, 64, 16)",torch.float32,output_projection:1,272,2162688.0,262144,256.0
+mean_1_22,mean,"(64, 16)",torch.float32,,0,65536.0,4096,4.0
+linear_6_23,linear,"(64, 365)",torch.float32,classifier:1,6205,770880.0,93440,91.25
+output_1,none,"(64, 365)",torch.float32,,0,,93440,91.25

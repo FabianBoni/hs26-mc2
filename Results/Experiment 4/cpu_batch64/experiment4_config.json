@@ -1,0 +1,27 @@
+{
+    "experiment": 4,
+    "device": "cpu",
+    "batch_size": 64,
+    "seed": 42,
+    "torch_version": "2.15.0+cu132",
+    "torchlens_version": "3.0.3",
+    "precision": "FP32",
+    "model_mode": "eval",
+    "gradients": false,
+    "warmup": 3,
+    "steps": 5,
+    "repeats": 3,
+    "modes": [
+        "baseline",
+        "basic",
+        "shapes_stacks",
+        "torchlens"
+    ],
+    "torchlens_saved_activations": "all",
+    "torchlens_save_grads": false,
+    "torchlens_timing": "instrumented host time",
+    "timing_source": "time.perf_counter",
+    "profiler_lifecycle": "one capture per forward",
+    "rendering_included": false,
+    "export_included": false
+}

@@ -1,0 +1,17 @@
+{
+  "requested": [
+    4,
+    16,
+    256,
+    4096
+  ],
+  "seed": 42,
+  "lr": 0.001,
+  "model": "SmallViT manual eager FP32",
+  "optimizer": "Adam",
+  "loss": "cross_entropy",
+  "warmup": 15,
+  "repeats": 3,
+  "target_seconds": 10,
+  "trace_steps": 3
+}

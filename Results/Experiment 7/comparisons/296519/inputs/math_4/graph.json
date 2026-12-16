@@ -1,0 +1,322 @@
+[
+  {
+    "id": 11,
+    "op": "Q",
+    "shapes": [
+      [
+        4,
+        2,
+        64,
+        8
+      ]
+    ],
+    "parents": []
+  },
+  {
+    "id": 10,
+    "op": "MulBackward1",
+    "shapes": [
+      [
+        4,
+        2,
+        64,
+        8
+      ]
+    ],
+    "parents": [
+      11
+    ]
+  },
+  {
+    "id": 9,
+    "op": "ExpandBackward0",
+    "shapes": [
+      [
+        4,
+        2,
+        64,
+        8
+      ]
+    ],
+    "parents": [
+      10
+    ]
+  },
+  {
+    "id": 8,
+    "op": "CloneBackward0",
+    "shapes": [
+      [
+        4,
+        2,
+        64,
+        8
+      ]
+    ],
+    "parents": [
+      9
+    ]
+  },
+  {
+    "id": 7,
+    "op": "UnsafeViewBackward0",
+    "shapes": [
+      [
+        8,
+        64,
+        8
+      ]
+    ],
+    "parents": [
+      8
+    ]
+  },
+  {
+    "id": 17,
+    "op": "K",
+    "shapes": [
+      [
+        4,
+        2,
+        64,
+        8
+      ]
+    ],
+    "parents": []
+  },
+  {
+    "id": 16,
+    "op": "TransposeBackward0",
+    "shapes": [
+      [
+        4,
+        2,
+        8,
+        64
+      ]
+    ],
+    "parents": [
+      17
+    ]
+  },
+  {
+    "id": 15,
+    "op": "MulBackward1",
+    "shapes": [
+      [
+        4,
+        2,
+        8,
+        64
+      ]
+    ],
+    "parents": [
+      16
+    ]
+  },
+  {
+    "id": 14,
+    "op": "ExpandBackward0",
+    "shapes": [
+      [
+        4,
+        2,
+        8,
+        64
+      ]
+    ],
+    "parents": [
+      15
+    ]
+  },
+  {
+    "id": 13,
+    "op": "CloneBackward0",
+    "shapes": [
+      [
+        4,
+        2,
+        8,
+        64
+      ]
+    ],
+    "parents": [
+      14
+    ]
+  },
+  {
+    "id": 12,
+    "op": "UnsafeViewBackward0",
+    "shapes": [
+      [
+        8,
+        8,
+        64
+      ]
+    ],
+    "parents": [
+      13
+    ]
+  },
+  {
+    "id": 6,
+    "op": "BmmBackward0",
+    "shapes": [
+      [
+        8,
+        64,
+        64
+      ]
+    ],
+    "parents": [
+      7,
+      12
+    ]
+  },
+  {
+    "id": 5,
+    "op": "UnsafeViewBackward0",
+    "shapes": [
+      [
+        4,
+        2,
+        64,
+        64
+      ]
+    ],
+    "parents": [
+      6
+    ]
+  },
+  {
+    "id": 4,
+    "op": "SafeSoftmaxBackward0",
+    "shapes": [
+      [
+        4,
+        2,
+        64,
+        64
+      ]
+    ],
+    "parents": [
+      5
+    ]
+  },
+  {
+    "id": 3,
+    "op": "ExpandBackward0",
+    "shapes": [
+      [
+        4,
+        2,
+        64,
+        64
+      ]
+    ],
+    "parents": [
+      4
+    ]
+  },
+  {
+    "id": 2,
+    "op": "ViewBackward0",
+    "shapes": [
+      [
+        8,
+        64,
+        64
+      ]
+    ],
+    "parents": [
+      3
+    ]
+  },
+  {
+    "id": 21,
+    "op": "V",
+    "shapes": [
+      [
+        4,
+        2,
+        64,
+        8
+      ]
+    ],
+    "parents": []
+  },
+  {
+    "id": 20,
+    "op": "ExpandBackward0",
+    "shapes": [
+      [
+        4,
+        2,
+        64,
+        8
+      ]
+    ],
+    "parents": [
+      21
+    ]
+  },
+  {
+    "id": 19,
+    "op": "CloneBackward0",
+    "shapes": [
+      [
+        4,
+        2,
+        64,
+        8
+      ]
+    ],
+    "parents": [
+      20
+    ]
+  },
+  {
+    "id": 18,
+    "op": "UnsafeViewBackward0",
+    "shapes": [
+      [
+        8,
+        64,
+        8
+      ]
+    ],
+    "parents": [
+      19
+    ]
+  },
+  {
+    "id": 1,
+    "op": "BmmBackward0",
+    "shapes": [
+      [
+        8,
+        64,
+        8
+      ]
+    ],
+    "parents": [
+      2,
+      18
+    ]
+  },
+  {
+    "id": 0,
+    "op": "UnsafeViewBackward0",
+    "shapes": [
+      [
+        4,
+        2,
+        64,
+        8
+      ]
+    ],
+    "parents": [
+      1
+    ]
+  }
+]

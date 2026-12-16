@@ -1,0 +1,4 @@
+CPU input and parameter dtype torch.float32
+Matmul precision highest
+Finite loss and gradients for all 13 parameter tensors at all 101 updates
+Final loss in the new check 0.3331

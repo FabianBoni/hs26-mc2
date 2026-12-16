@@ -1,0 +1,48 @@
+{
+  "unique_graphs": 1,
+  "graph_breaks": 0,
+  "generated_kernels": 27,
+  "pre_fusion_nodes": 54,
+  "counters": {
+    "frames": {
+      "total": 1,
+      "ok": 1
+    },
+    "stats": {
+      "calls_captured": 23,
+      "unique_graphs": 1
+    },
+    "inductor": {
+      "pattern_matcher_count": 76,
+      "pattern_matcher_nodes": 93,
+      "benchmarking.InductorBenchmarker.benchmark_gpu": 36,
+      "pad_mm_bench": 3,
+      "fxgraph_cache_miss": 2,
+      "extern_calls": 23,
+      "async_compile_cache_miss": 18,
+      "triton_bundler_save_kernel": 280,
+      "triton_bundler_save_static_autotuner": 2,
+      "benchmarking.InductorBenchmarker.benchmark": 30
+    },
+    "aot_autograd": {
+      "total": 1,
+      "autograd_cache_miss": 1,
+      "ok": 1,
+      "autograd_cache_saved": 1
+    },
+    "graph_break": {},
+    "aten_mm_info": {
+      "aten.mm_256_16_192": 1,
+      "aten.mm_256_16_16": 7,
+      "aten.bmm_8_64_64_8": 2,
+      "aten.bmm_8_64_8_64": 3,
+      "aten.addmm_256_16_16": 1,
+      "aten.addmm_4_365_16": 1,
+      "aten.mm_4_16_365": 1,
+      "aten.mm_365_16_4": 1,
+      "aten.mm_16_16_256": 4,
+      "aten.bmm_8_8_64_64": 1,
+      "aten.mm_16_192_256": 1
+    }
+  }
+}

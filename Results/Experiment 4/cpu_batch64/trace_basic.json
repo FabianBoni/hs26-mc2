@@ -1,0 +1,5506 @@
+ {
+    "schemaVersion": 1,
+    "deviceProperties": [],
+    
+      "trace_id": "F11961C39A5D421283008FCE1E3DD452",
+      "host_name": "fabian-vghhxx",
+    "displayTimeUnit": "ms",
+    "baseTimeNanoseconds": 1790857026000000000,
+    "traceEvents": [
+    
+  {
+    "ph": "M",
+    "name": "process_name",
+    "ts": 6392197161584.780,
+    "pid": 14123,
+    "tid": 0,
+    "args": {
+      "name": "python"
+    }
+  },
+  {
+    "ph": "M",
+    "name": "process_labels",
+    "ts": 6392197161584.780,
+    "pid": 14123,
+    "tid": 0,
+    "args": {
+      "labels": "CPU"
+    }
+  },
+  {
+    "ph": "M",
+    "name": "process_sort_index",
+    "ts": 6392197161584.780,
+    "pid": 14123,
+    "tid": 0,
+    "args": {
+      "sort_index": 14123
+    }
+  },
+  {
+    "ph": "M",
+    "name": "thread_name",
+    "ts": 6392197161584.780,
+    "pid": 14123,
+    "tid": 14123,
+    "args": {
+      "name": "thread 14123 (python)"
+    }
+  },
+  {
+    "ph": "M",
+    "name": "thread_sort_index",
+    "ts": 6392197161584.780,
+    "pid": 14123,
+    "tid": 14123,
+    "args": {
+      "sort_index": 14123
+    }
+  },
+  {
+    "ph": "M",
+    "name": "thread_name",
+    "ts": 6392197161584.780,
+    "pid": 14123,
+    "tid": 14123,
+    "args": {
+      "name": "thread 14123 (python)"
+    }
+  },
+  {
+    "ph": "M",
+    "name": "thread_sort_index",
+    "ts": 6392197161584.780,
+    "pid": 14123,
+    "tid": 14123,
+    "args": {
+      "sort_index": 14123
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::im2col",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197162287.364,
+    "dur": 2452.381
+    ,
+    "args": {
+      "External id": 18433,"Record function id": 0, "Ev Idx": 0
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::empty_like",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197162307.328,
+    "dur": 35.537
+    ,
+    "args": {
+      "External id": 18434,"Record function id": 0, "Ev Idx": 1
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::empty",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197162313.421,
+    "dur": 26.458
+    ,
+    "args": {
+      "External id": 18435,"Record function id": 0, "Ev Idx": 2
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::resize_",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197162347.212,
+    "dur": 3.467
+    ,
+    "args": {
+      "External id": 18436,"Record function id": 0, "Ev Idx": 3
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197162355.126,
+    "dur": 24.438
+    ,
+    "args": {
+      "External id": 18437,"Record function id": 0, "Ev Idx": 4
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197162369.109,
+    "dur": 9.665
+    ,
+    "args": {
+      "External id": 18438,"Record function id": 0, "Ev Idx": 5
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197162380.299,
+    "dur": 4.041
+    ,
+    "args": {
+      "External id": 18439,"Record function id": 0, "Ev Idx": 6
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197162382.454,
+    "dur": 1.722
+    ,
+    "args": {
+      "External id": 18440,"Record function id": 0, "Ev Idx": 7
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197162549.822,
+    "dur": 4.971
+    ,
+    "args": {
+      "External id": 18441,"Record function id": 0, "Ev Idx": 8
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197162552.301,
+    "dur": 2.181
+    ,
+    "args": {
+      "External id": 18442,"Record function id": 0, "Ev Idx": 9
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197162556.762,
+    "dur": 2.564
+    ,
+    "args": {
+      "External id": 18443,"Record function id": 0, "Ev Idx": 10
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197162557.290,
+    "dur": 1.785
+    ,
+    "args": {
+      "External id": 18444,"Record function id": 0, "Ev Idx": 11
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197162583.492,
+    "dur": 2.778
+    ,
+    "args": {
+      "External id": 18445,"Record function id": 0, "Ev Idx": 12
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197162584.375,
+    "dur": 1.667
+    ,
+    "args": {
+      "External id": 18446,"Record function id": 0, "Ev Idx": 13
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197162586.735,
+    "dur": 17.592
+    ,
+    "args": {
+      "External id": 18447,"Record function id": 0, "Ev Idx": 14
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197162587.241,
+    "dur": 16.893
+    ,
+    "args": {
+      "External id": 18448,"Record function id": 0, "Ev Idx": 15
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197162632.666,
+    "dur": 1.124
+    ,
+    "args": {
+      "External id": 18449,"Record function id": 0, "Ev Idx": 16
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197162633.281,
+    "dur": 0.348
+    ,
+    "args": {
+      "External id": 18450,"Record function id": 0, "Ev Idx": 17
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197162634.204,
+    "dur": 0.882
+    ,
+    "args": {
+      "External id": 18451,"Record function id": 0, "Ev Idx": 18
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197162634.679,
+    "dur": 0.271
+    ,
+    "args": {
+      "External id": 18452,"Record function id": 0, "Ev Idx": 19
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197162663.462,
+    "dur": 1.008
+    ,
+    "args": {
+      "External id": 18453,"Record function id": 0, "Ev Idx": 20
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197162663.986,
+    "dur": 0.328
+    ,
+    "args": {
+      "External id": 18454,"Record function id": 0, "Ev Idx": 21
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197162664.912,
+    "dur": 0.899
+    ,
+    "args": {
+      "External id": 18455,"Record function id": 0, "Ev Idx": 22
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197162665.387,
+    "dur": 0.268
+    ,
+    "args": {
+      "External id": 18456,"Record function id": 0, "Ev Idx": 23
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197162695.445,
+    "dur": 1.149
+    ,
+    "args": {
+      "External id": 18457,"Record function id": 0, "Ev Idx": 24
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197162695.984,
+    "dur": 0.303
+    ,
+    "args": {
+      "External id": 18458,"Record function id": 0, "Ev Idx": 25
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197162697.020,
+    "dur": 0.934
+    ,
+    "args": {
+      "External id": 18459,"Record function id": 0, "Ev Idx": 26
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197162697.491,
+    "dur": 0.307
+    ,
+    "args": {
+      "External id": 18460,"Record function id": 0, "Ev Idx": 27
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197162727.338,
+    "dur": 0.996
+    ,
+    "args": {
+      "External id": 18461,"Record function id": 0, "Ev Idx": 28
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197162727.856,
+    "dur": 0.314
+    ,
+    "args": {
+      "External id": 18462,"Record function id": 0, "Ev Idx": 29
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197162728.942,
+    "dur": 0.914
+    ,
+    "args": {
+      "External id": 18463,"Record function id": 0, "Ev Idx": 30
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197162729.400,
+    "dur": 0.299
+    ,
+    "args": {
+      "External id": 18464,"Record function id": 0, "Ev Idx": 31
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197162774.802,
+    "dur": 1.206
+    ,
+    "args": {
+      "External id": 18465,"Record function id": 0, "Ev Idx": 32
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197162775.404,
+    "dur": 0.432
+    ,
+    "args": {
+      "External id": 18466,"Record function id": 0, "Ev Idx": 33
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197162776.497,
+    "dur": 0.902
+    ,
+    "args": {
+      "External id": 18467,"Record function id": 0, "Ev Idx": 34
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197162776.967,
+    "dur": 0.277
+    ,
+    "args": {
+      "External id": 18468,"Record function id": 0, "Ev Idx": 35
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197162813.595,
+    "dur": 1.009
+    ,
+    "args": {
+      "External id": 18469,"Record function id": 0, "Ev Idx": 36
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197162814.116,
+    "dur": 0.340
+    ,
+    "args": {
+      "External id": 18470,"Record function id": 0, "Ev Idx": 37
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197162815.163,
+    "dur": 0.858
+    ,
+    "args": {
+      "External id": 18471,"Record function id": 0, "Ev Idx": 38
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197162815.628,
+    "dur": 0.244
+    ,
+    "args": {
+      "External id": 18472,"Record function id": 0, "Ev Idx": 39
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197162878.155,
+    "dur": 1.281
+    ,
+    "args": {
+      "External id": 18473,"Record function id": 0, "Ev Idx": 40
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197162878.764,
+    "dur": 0.438
+    ,
+    "args": {
+      "External id": 18474,"Record function id": 0, "Ev Idx": 41
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197162880.140,
+    "dur": 1.266
+    ,
+    "args": {
+      "External id": 18475,"Record function id": 0, "Ev Idx": 42
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197162880.872,
+    "dur": 0.329
+    ,
+    "args": {
+      "External id": 18476,"Record function id": 0, "Ev Idx": 43
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197162921.992,
+    "dur": 1.212
+    ,
+    "args": {
+      "External id": 18477,"Record function id": 0, "Ev Idx": 44
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197162922.447,
+    "dur": 0.389
+    ,
+    "args": {
+      "External id": 18478,"Record function id": 0, "Ev Idx": 45
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197162923.686,
+    "dur": 20.039
+    ,
+    "args": {
+      "External id": 18479,"Record function id": 0, "Ev Idx": 46
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197162923.991,
+    "dur": 19.608
+    ,
+    "args": {
+      "External id": 18480,"Record function id": 0, "Ev Idx": 47
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197162973.792,
+    "dur": 0.723
+    ,
+    "args": {
+      "External id": 18481,"Record function id": 0, "Ev Idx": 48
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197162974.152,
+    "dur": 0.245
+    ,
+    "args": {
+      "External id": 18482,"Record function id": 0, "Ev Idx": 49
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197162975.272,
+    "dur": 0.553
+    ,
+    "args": {
+      "External id": 18483,"Record function id": 0, "Ev Idx": 50
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197162975.573,
+    "dur": 0.164
+    ,
+    "args": {
+      "External id": 18484,"Record function id": 0, "Ev Idx": 51
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163007.488,
+    "dur": 0.657
+    ,
+    "args": {
+      "External id": 18485,"Record function id": 0, "Ev Idx": 52
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163007.848,
+    "dur": 0.198
+    ,
+    "args": {
+      "External id": 18486,"Record function id": 0, "Ev Idx": 53
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163008.382,
+    "dur": 1.119
+    ,
+    "args": {
+      "External id": 18487,"Record function id": 0, "Ev Idx": 54
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163009.104,
+    "dur": 0.328
+    ,
+    "args": {
+      "External id": 18488,"Record function id": 0, "Ev Idx": 55
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163042.739,
+    "dur": 0.719
+    ,
+    "args": {
+      "External id": 18489,"Record function id": 0, "Ev Idx": 56
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163043.107,
+    "dur": 0.252
+    ,
+    "args": {
+      "External id": 18490,"Record function id": 0, "Ev Idx": 57
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163043.694,
+    "dur": 0.941
+    ,
+    "args": {
+      "External id": 18491,"Record function id": 0, "Ev Idx": 58
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163044.259,
+    "dur": 0.288
+    ,
+    "args": {
+      "External id": 18492,"Record function id": 0, "Ev Idx": 59
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163076.673,
+    "dur": 0.788
+    ,
+    "args": {
+      "External id": 18493,"Record function id": 0, "Ev Idx": 60
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163077.172,
+    "dur": 0.191
+    ,
+    "args": {
+      "External id": 18494,"Record function id": 0, "Ev Idx": 61
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163077.700,
+    "dur": 0.987
+    ,
+    "args": {
+      "External id": 18495,"Record function id": 0, "Ev Idx": 62
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163078.301,
+    "dur": 0.312
+    ,
+    "args": {
+      "External id": 18496,"Record function id": 0, "Ev Idx": 63
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163110.526,
+    "dur": 0.598
+    ,
+    "args": {
+      "External id": 18497,"Record function id": 0, "Ev Idx": 64
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163110.838,
+    "dur": 0.188
+    ,
+    "args": {
+      "External id": 18498,"Record function id": 0, "Ev Idx": 65
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163111.361,
+    "dur": 1.097
+    ,
+    "args": {
+      "External id": 18499,"Record function id": 0, "Ev Idx": 66
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163111.904,
+    "dur": 0.353
+    ,
+    "args": {
+      "External id": 18500,"Record function id": 0, "Ev Idx": 67
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163147.282,
+    "dur": 0.910
+    ,
+    "args": {
+      "External id": 18501,"Record function id": 0, "Ev Idx": 68
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163147.890,
+    "dur": 0.204
+    ,
+    "args": {
+      "External id": 18502,"Record function id": 0, "Ev Idx": 69
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163148.428,
+    "dur": 1.020
+    ,
+    "args": {
+      "External id": 18503,"Record function id": 0, "Ev Idx": 70
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163148.852,
+    "dur": 0.430
+    ,
+    "args": {
+      "External id": 18504,"Record function id": 0, "Ev Idx": 71
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163181.842,
+    "dur": 0.899
+    ,
+    "args": {
+      "External id": 18505,"Record function id": 0, "Ev Idx": 72
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163182.310,
+    "dur": 0.232
+    ,
+    "args": {
+      "External id": 18506,"Record function id": 0, "Ev Idx": 73
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163183.512,
+    "dur": 0.629
+    ,
+    "args": {
+      "External id": 18507,"Record function id": 0, "Ev Idx": 74
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163183.854,
+    "dur": 0.199
+    ,
+    "args": {
+      "External id": 18508,"Record function id": 0, "Ev Idx": 75
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163215.922,
+    "dur": 0.600
+    ,
+    "args": {
+      "External id": 18509,"Record function id": 0, "Ev Idx": 76
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163216.228,
+    "dur": 0.189
+    ,
+    "args": {
+      "External id": 18510,"Record function id": 0, "Ev Idx": 77
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163217.068,
+    "dur": 17.594
+    ,
+    "args": {
+      "External id": 18511,"Record function id": 0, "Ev Idx": 78
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163217.368,
+    "dur": 17.169
+    ,
+    "args": {
+      "External id": 18512,"Record function id": 0, "Ev Idx": 79
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163264.563,
+    "dur": 0.713
+    ,
+    "args": {
+      "External id": 18513,"Record function id": 0, "Ev Idx": 80
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163264.957,
+    "dur": 0.193
+    ,
+    "args": {
+      "External id": 18514,"Record function id": 0, "Ev Idx": 81
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163265.891,
+    "dur": 0.702
+    ,
+    "args": {
+      "External id": 18515,"Record function id": 0, "Ev Idx": 82
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163266.335,
+    "dur": 0.169
+    ,
+    "args": {
+      "External id": 18516,"Record function id": 0, "Ev Idx": 83
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163294.567,
+    "dur": 1.017
+    ,
+    "args": {
+      "External id": 18517,"Record function id": 0, "Ev Idx": 84
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163295.298,
+    "dur": 0.193
+    ,
+    "args": {
+      "External id": 18518,"Record function id": 0, "Ev Idx": 85
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163296.229,
+    "dur": 0.993
+    ,
+    "args": {
+      "External id": 18519,"Record function id": 0, "Ev Idx": 86
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163296.960,
+    "dur": 0.175
+    ,
+    "args": {
+      "External id": 18520,"Record function id": 0, "Ev Idx": 87
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163330.753,
+    "dur": 0.967
+    ,
+    "args": {
+      "External id": 18521,"Record function id": 0, "Ev Idx": 88
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163331.137,
+    "dur": 0.372
+    ,
+    "args": {
+      "External id": 18522,"Record function id": 0, "Ev Idx": 89
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163332.130,
+    "dur": 0.575
+    ,
+    "args": {
+      "External id": 18523,"Record function id": 0, "Ev Idx": 90
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163332.452,
+    "dur": 0.168
+    ,
+    "args": {
+      "External id": 18524,"Record function id": 0, "Ev Idx": 91
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163361.608,
+    "dur": 0.956
+    ,
+    "args": {
+      "External id": 18525,"Record function id": 0, "Ev Idx": 92
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163361.944,
+    "dur": 0.286
+    ,
+    "args": {
+      "External id": 18526,"Record function id": 0, "Ev Idx": 93
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163362.923,
+    "dur": 0.612
+    ,
+    "args": {
+      "External id": 18527,"Record function id": 0, "Ev Idx": 94
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163363.241,
+    "dur": 0.194
+    ,
+    "args": {
+      "External id": 18528,"Record function id": 0, "Ev Idx": 95
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163393.326,
+    "dur": 0.661
+    ,
+    "args": {
+      "External id": 18529,"Record function id": 0, "Ev Idx": 96
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163393.688,
+    "dur": 0.201
+    ,
+    "args": {
+      "External id": 18530,"Record function id": 0, "Ev Idx": 97
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163394.227,
+    "dur": 1.106
+    ,
+    "args": {
+      "External id": 18531,"Record function id": 0, "Ev Idx": 98
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163394.945,
+    "dur": 0.320
+    ,
+    "args": {
+      "External id": 18532,"Record function id": 0, "Ev Idx": 99
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163427.715,
+    "dur": 0.843
+    ,
+    "args": {
+      "External id": 18533,"Record function id": 0, "Ev Idx": 100
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163428.074,
+    "dur": 0.281
+    ,
+    "args": {
+      "External id": 18534,"Record function id": 0, "Ev Idx": 101
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163429.398,
+    "dur": 0.795
+    ,
+    "args": {
+      "External id": 18535,"Record function id": 0, "Ev Idx": 102
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163429.714,
+    "dur": 0.266
+    ,
+    "args": {
+      "External id": 18536,"Record function id": 0, "Ev Idx": 103
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163464.516,
+    "dur": 1.630
+    ,
+    "args": {
+      "External id": 18537,"Record function id": 0, "Ev Idx": 104
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163465.377,
+    "dur": 0.621
+    ,
+    "args": {
+      "External id": 18538,"Record function id": 0, "Ev Idx": 105
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163466.423,
+    "dur": 0.595
+    ,
+    "args": {
+      "External id": 18539,"Record function id": 0, "Ev Idx": 106
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163466.715,
+    "dur": 0.174
+    ,
+    "args": {
+      "External id": 18540,"Record function id": 0, "Ev Idx": 107
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163501.378,
+    "dur": 0.950
+    ,
+    "args": {
+      "External id": 18541,"Record function id": 0, "Ev Idx": 108
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163502.033,
+    "dur": 0.195
+    ,
+    "args": {
+      "External id": 18542,"Record function id": 0, "Ev Idx": 109
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163502.567,
+    "dur": 16.175
+    ,
+    "args": {
+      "External id": 18543,"Record function id": 0, "Ev Idx": 110
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163503.307,
+    "dur": 15.307
+    ,
+    "args": {
+      "External id": 18544,"Record function id": 0, "Ev Idx": 111
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163549.557,
+    "dur": 1.001
+    ,
+    "args": {
+      "External id": 18545,"Record function id": 0, "Ev Idx": 112
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163550.209,
+    "dur": 0.225
+    ,
+    "args": {
+      "External id": 18546,"Record function id": 0, "Ev Idx": 113
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163550.818,
+    "dur": 0.707
+    ,
+    "args": {
+      "External id": 18547,"Record function id": 0, "Ev Idx": 114
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163551.099,
+    "dur": 0.215
+    ,
+    "args": {
+      "External id": 18548,"Record function id": 0, "Ev Idx": 115
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163581.336,
+    "dur": 0.820
+    ,
+    "args": {
+      "External id": 18549,"Record function id": 0, "Ev Idx": 116
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163581.634,
+    "dur": 0.204
+    ,
+    "args": {
+      "External id": 18550,"Record function id": 0, "Ev Idx": 117
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163582.820,
+    "dur": 0.529
+    ,
+    "args": {
+      "External id": 18551,"Record function id": 0, "Ev Idx": 118
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163583.101,
+    "dur": 0.162
+    ,
+    "args": {
+      "External id": 18552,"Record function id": 0, "Ev Idx": 119
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163614.781,
+    "dur": 0.898
+    ,
+    "args": {
+      "External id": 18553,"Record function id": 0, "Ev Idx": 120
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163615.384,
+    "dur": 0.202
+    ,
+    "args": {
+      "External id": 18554,"Record function id": 0, "Ev Idx": 121
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163616.231,
+    "dur": 1.001
+    ,
+    "args": {
+      "External id": 18555,"Record function id": 0, "Ev Idx": 122
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163616.954,
+    "dur": 0.192
+    ,
+    "args": {
+      "External id": 18556,"Record function id": 0, "Ev Idx": 123
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163648.684,
+    "dur": 0.621
+    ,
+    "args": {
+      "External id": 18557,"Record function id": 0, "Ev Idx": 124
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163649.000,
+    "dur": 0.210
+    ,
+    "args": {
+      "External id": 18558,"Record function id": 0, "Ev Idx": 125
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163649.536,
+    "dur": 1.268
+    ,
+    "args": {
+      "External id": 18559,"Record function id": 0, "Ev Idx": 126
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163650.263,
+    "dur": 0.328
+    ,
+    "args": {
+      "External id": 18560,"Record function id": 0, "Ev Idx": 127
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163680.573,
+    "dur": 0.979
+    ,
+    "args": {
+      "External id": 18561,"Record function id": 0, "Ev Idx": 128
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163681.246,
+    "dur": 0.206
+    ,
+    "args": {
+      "External id": 18562,"Record function id": 0, "Ev Idx": 129
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163681.789,
+    "dur": 0.892
+    ,
+    "args": {
+      "External id": 18563,"Record function id": 0, "Ev Idx": 130
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163682.150,
+    "dur": 0.319
+    ,
+    "args": {
+      "External id": 18564,"Record function id": 0, "Ev Idx": 131
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163716.179,
+    "dur": 1.084
+    ,
+    "args": {
+      "External id": 18565,"Record function id": 0, "Ev Idx": 132
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163716.945,
+    "dur": 0.212
+    ,
+    "args": {
+      "External id": 18566,"Record function id": 0, "Ev Idx": 133
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163717.496,
+    "dur": 1.112
+    ,
+    "args": {
+      "External id": 18567,"Record function id": 0, "Ev Idx": 134
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163718.100,
+    "dur": 0.316
+    ,
+    "args": {
+      "External id": 18568,"Record function id": 0, "Ev Idx": 135
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163761.915,
+    "dur": 1.518
+    ,
+    "args": {
+      "External id": 18569,"Record function id": 0, "Ev Idx": 136
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163762.649,
+    "dur": 0.533
+    ,
+    "args": {
+      "External id": 18570,"Record function id": 0, "Ev Idx": 137
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163763.834,
+    "dur": 1.044
+    ,
+    "args": {
+      "External id": 18571,"Record function id": 0, "Ev Idx": 138
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163764.343,
+    "dur": 0.324
+    ,
+    "args": {
+      "External id": 18572,"Record function id": 0, "Ev Idx": 139
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163786.145,
+    "dur": 0.584
+    ,
+    "args": {
+      "External id": 18573,"Record function id": 0, "Ev Idx": 140
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163786.449,
+    "dur": 0.181
+    ,
+    "args": {
+      "External id": 18574,"Record function id": 0, "Ev Idx": 141
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163786.976,
+    "dur": 8.716
+    ,
+    "args": {
+      "External id": 18575,"Record function id": 0, "Ev Idx": 142
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163787.301,
+    "dur": 8.256
+    ,
+    "args": {
+      "External id": 18576,"Record function id": 0, "Ev Idx": 143
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163817.543,
+    "dur": 0.690
+    ,
+    "args": {
+      "External id": 18577,"Record function id": 0, "Ev Idx": 144
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163817.939,
+    "dur": 0.183
+    ,
+    "args": {
+      "External id": 18578,"Record function id": 0, "Ev Idx": 145
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163818.470,
+    "dur": 0.620
+    ,
+    "args": {
+      "External id": 18579,"Record function id": 0, "Ev Idx": 146
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163818.806,
+    "dur": 0.197
+    ,
+    "args": {
+      "External id": 18580,"Record function id": 0, "Ev Idx": 147
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163840.117,
+    "dur": 0.568
+    ,
+    "args": {
+      "External id": 18581,"Record function id": 0, "Ev Idx": 148
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163840.417,
+    "dur": 0.170
+    ,
+    "args": {
+      "External id": 18582,"Record function id": 0, "Ev Idx": 149
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163840.930,
+    "dur": 0.549
+    ,
+    "args": {
+      "External id": 18583,"Record function id": 0, "Ev Idx": 150
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163841.224,
+    "dur": 0.169
+    ,
+    "args": {
+      "External id": 18584,"Record function id": 0, "Ev Idx": 151
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163861.792,
+    "dur": 0.732
+    ,
+    "args": {
+      "External id": 18585,"Record function id": 0, "Ev Idx": 152
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163862.227,
+    "dur": 0.204
+    ,
+    "args": {
+      "External id": 18586,"Record function id": 0, "Ev Idx": 153
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163862.769,
+    "dur": 0.549
+    ,
+    "args": {
+      "External id": 18587,"Record function id": 0, "Ev Idx": 154
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163863.062,
+    "dur": 0.169
+    ,
+    "args": {
+      "External id": 18588,"Record function id": 0, "Ev Idx": 155
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163883.049,
+    "dur": 0.619
+    ,
+    "args": {
+      "External id": 18589,"Record function id": 0, "Ev Idx": 156
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163883.380,
+    "dur": 0.190
+    ,
+    "args": {
+      "External id": 18590,"Record function id": 0, "Ev Idx": 157
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163883.933,
+    "dur": 0.535
+    ,
+    "args": {
+      "External id": 18591,"Record function id": 0, "Ev Idx": 158
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163884.214,
+    "dur": 0.165
+    ,
+    "args": {
+      "External id": 18592,"Record function id": 0, "Ev Idx": 159
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163903.992,
+    "dur": 0.655
+    ,
+    "args": {
+      "External id": 18593,"Record function id": 0, "Ev Idx": 160
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163904.356,
+    "dur": 0.194
+    ,
+    "args": {
+      "External id": 18594,"Record function id": 0, "Ev Idx": 161
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163904.885,
+    "dur": 0.555
+    ,
+    "args": {
+      "External id": 18595,"Record function id": 0, "Ev Idx": 162
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163905.171,
+    "dur": 0.179
+    ,
+    "args": {
+      "External id": 18596,"Record function id": 0, "Ev Idx": 163
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163924.087,
+    "dur": 0.668
+    ,
+    "args": {
+      "External id": 18597,"Record function id": 0, "Ev Idx": 164
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163924.444,
+    "dur": 0.214
+    ,
+    "args": {
+      "External id": 18598,"Record function id": 0, "Ev Idx": 165
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163925.030,
+    "dur": 0.584
+    ,
+    "args": {
+      "External id": 18599,"Record function id": 0, "Ev Idx": 166
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163925.352,
+    "dur": 0.171
+    ,
+    "args": {
+      "External id": 18600,"Record function id": 0, "Ev Idx": 167
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163951.117,
+    "dur": 0.947
+    ,
+    "args": {
+      "External id": 18601,"Record function id": 0, "Ev Idx": 168
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163951.636,
+    "dur": 0.307
+    ,
+    "args": {
+      "External id": 18602,"Record function id": 0, "Ev Idx": 169
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163952.809,
+    "dur": 0.566
+    ,
+    "args": {
+      "External id": 18603,"Record function id": 0, "Ev Idx": 170
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163953.100,
+    "dur": 0.184
+    ,
+    "args": {
+      "External id": 18604,"Record function id": 0, "Ev Idx": 171
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163985.198,
+    "dur": 0.847
+    ,
+    "args": {
+      "External id": 18605,"Record function id": 0, "Ev Idx": 172
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163985.550,
+    "dur": 0.316
+    ,
+    "args": {
+      "External id": 18606,"Record function id": 0, "Ev Idx": 173
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163986.845,
+    "dur": 4.469
+    ,
+    "args": {
+      "External id": 18607,"Record function id": 0, "Ev Idx": 174
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197163987.205,
+    "dur": 4.027
+    ,
+    "args": {
+      "External id": 18608,"Record function id": 0, "Ev Idx": 175
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197164023.061,
+    "dur": 0.945
+    ,
+    "args": {
+      "External id": 18609,"Record function id": 0, "Ev Idx": 176
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197164023.705,
+    "dur": 0.204
+    ,
+    "args": {
+      "External id": 18610,"Record function id": 0, "Ev Idx": 177
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197164024.243,
+    "dur": 0.782
+    ,
+    "args": {
+      "External id": 18611,"Record function id": 0, "Ev Idx": 178
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197164024.569,
+    "dur": 0.241
+    ,
+    "args": {
+      "External id": 18612,"Record function id": 0, "Ev Idx": 179
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197164055.415,
+    "dur": 1.025
+    ,
+    "args": {
+      "External id": 18613,"Record function id": 0, "Ev Idx": 180
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197164056.149,
+    "dur": 0.195
+    ,
+    "args": {
+      "External id": 18614,"Record function id": 0, "Ev Idx": 181
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197164056.680,
+    "dur": 1.091
+    ,
+    "args": {
+      "External id": 18615,"Record function id": 0, "Ev Idx": 182
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197164057.234,
+    "dur": 0.324
+    ,
+    "args": {
+      "External id": 18616,"Record function id": 0, "Ev Idx": 183
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197164091.180,
+    "dur": 1.067
+    ,
+    "args": {
+      "External id": 18617,"Record function id": 0, "Ev Idx": 184
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197164091.951,
+    "dur": 0.196
+    ,
+    "args": {
+      "External id": 18618,"Record function id": 0, "Ev Idx": 185
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197164092.640,
+    "dur": 1.048
+    ,
+    "args": {
+      "External id": 18619,"Record function id": 0, "Ev Idx": 186
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197164093.320,
+    "dur": 0.300
+    ,
+    "args": {
+      "External id": 18620,"Record function id": 0, "Ev Idx": 187
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197164125.257,
+    "dur": 1.121
+    ,
+    "args": {
+      "External id": 18621,"Record function id": 0, "Ev Idx": 188
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197164126.045,
+    "dur": 0.236
+    ,
+    "args": {
+      "External id": 18622,"Record function id": 0, "Ev Idx": 189
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197164126.652,
+    "dur": 0.755
+    ,
+    "args": {
+      "External id": 18623,"Record function id": 0, "Ev Idx": 190
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197164127.145,
+    "dur": 0.171
+    ,
+    "args": {
+      "External id": 18624,"Record function id": 0, "Ev Idx": 191
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197164157.684,
+    "dur": 0.642
+    ,
+    "args": {
+      "External id": 18625,"Record function id": 0, "Ev Idx": 192
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197164158.038,
+    "dur": 0.195
+    ,
+    "args": {
+      "External id": 18626,"Record function id": 0, "Ev Idx": 193
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197164158.808,
+    "dur": 0.877
+    ,
+    "args": {
+      "External id": 18627,"Record function id": 0, "Ev Idx": 194
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197164159.431,
+    "dur": 0.164
+    ,
+    "args": {
+      "External id": 18628,"Record function id": 0, "Ev Idx": 195
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197164191.517,
+    "dur": 0.852
+    ,
+    "args": {
+      "External id": 18629,"Record function id": 0, "Ev Idx": 196
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197164192.082,
+    "dur": 0.193
+    ,
+    "args": {
+      "External id": 18630,"Record function id": 0, "Ev Idx": 197
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197164192.660,
+    "dur": 1.096
+    ,
+    "args": {
+      "External id": 18631,"Record function id": 0, "Ev Idx": 198
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197164193.400,
+    "dur": 0.270
+    ,
+    "args": {
+      "External id": 18632,"Record function id": 0, "Ev Idx": 199
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197164226.094,
+    "dur": 0.826
+    ,
+    "args": {
+      "External id": 18633,"Record function id": 0, "Ev Idx": 200
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197164226.399,
+    "dur": 0.344
+    ,
+    "args": {
+      "External id": 18634,"Record function id": 0, "Ev Idx": 201
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197164227.157,
+    "dur": 0.569
+    ,
+    "args": {
+      "External id": 18635,"Record function id": 0, "Ev Idx": 202
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197164227.443,
+    "dur": 0.196
+    ,
+    "args": {
+      "External id": 18636,"Record function id": 0, "Ev Idx": 203
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197164260.998,
+    "dur": 0.718
+    ,
+    "args": {
+      "External id": 18637,"Record function id": 0, "Ev Idx": 204
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197164261.452,
+    "dur": 0.162
+    ,
+    "args": {
+      "External id": 18638,"Record function id": 0, "Ev Idx": 205
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197164262.006,
+    "dur": 2.370
+    ,
+    "args": {
+      "External id": 18639,"Record function id": 0, "Ev Idx": 206
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197164262.665,
+    "dur": 1.635
+    ,
+    "args": {
+      "External id": 18640,"Record function id": 0, "Ev Idx": 207
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197164297.976,
+    "dur": 1.015
+    ,
+    "args": {
+      "External id": 18641,"Record function id": 0, "Ev Idx": 208
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197164298.697,
+    "dur": 0.194
+    ,
+    "args": {
+      "External id": 18642,"Record function id": 0, "Ev Idx": 209
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197164299.514,
+    "dur": 1.001
+    ,
+    "args": {
+      "External id": 18643,"Record function id": 0, "Ev Idx": 210
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197164300.211,
+    "dur": 0.213
+    ,
+    "args": {
+      "External id": 18644,"Record function id": 0, "Ev Idx": 211
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197164334.603,
+    "dur": 0.839
+    ,
+    "args": {
+      "External id": 18645,"Record function id": 0, "Ev Idx": 212
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197164334.991,
+    "dur": 0.309
+    ,
+    "args": {
+      "External id": 18646,"Record function id": 0, "Ev Idx": 213
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197164336.155,
+    "dur": 0.781
+    ,
+    "args": {
+      "External id": 18647,"Record function id": 0, "Ev Idx": 214
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197164336.480,
+    "dur": 0.241
+    ,
+    "args": {
+      "External id": 18648,"Record function id": 0, "Ev Idx": 215
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197164370.154,
+    "dur": 0.714
+    ,
+    "args": {
+      "External id": 18649,"Record function id": 0, "Ev Idx": 216
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197164370.569,
+    "dur": 0.199
+    ,
+    "args": {
+      "External id": 18650,"Record function id": 0, "Ev Idx": 217
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197164371.108,
+    "dur": 0.553
+    ,
+    "args": {
+      "External id": 18651,"Record function id": 0, "Ev Idx": 218
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197164371.399,
+    "dur": 0.172
+    ,
+    "args": {
+      "External id": 18652,"Record function id": 0, "Ev Idx": 219
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197164403.491,
+    "dur": 0.662
+    ,
+    "args": {
+      "External id": 18653,"Record function id": 0, "Ev Idx": 220
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197164403.859,
+    "dur": 0.192
+    ,
+    "args": {
+      "External id": 18654,"Record function id": 0, "Ev Idx": 221
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197164404.413,
+    "dur": 1.024
+    ,
+    "args": {
+      "External id": 18655,"Record function id": 0, "Ev Idx": 222
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197164405.088,
+    "dur": 0.259
+    ,
+    "args": {
+      "External id": 18656,"Record function id": 0, "Ev Idx": 223
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197164437.753,
+    "dur": 0.636
+    ,
+    "args": {
+      "External id": 18657,"Record function id": 0, "Ev Idx": 224
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197164438.081,
+    "dur": 0.213
+    ,
+    "args": {
+      "External id": 18658,"Record function id": 0, "Ev Idx": 225
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197164438.656,
+    "dur": 1.031
+    ,
+    "args": {
+      "External id": 18659,"Record function id": 0, "Ev Idx": 226
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197164439.418,
+    "dur": 0.177
+    ,
+    "args": {
+      "External id": 18660,"Record function id": 0, "Ev Idx": 227
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197164472.255,
+    "dur": 2.540
+    ,
+    "args": {
+      "External id": 18661,"Record function id": 0, "Ev Idx": 228
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197164473.808,
+    "dur": 0.822
+    ,
+    "args": {
+      "External id": 18662,"Record function id": 0, "Ev Idx": 229
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197164475.549,
+    "dur": 1.534
+    ,
+    "args": {
+      "External id": 18663,"Record function id": 0, "Ev Idx": 230
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197164476.491,
+    "dur": 0.441
+    ,
+    "args": {
+      "External id": 18664,"Record function id": 0, "Ev Idx": 231
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197164510.568,
+    "dur": 0.979
+    ,
+    "args": {
+      "External id": 18665,"Record function id": 0, "Ev Idx": 232
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197164511.099,
+    "dur": 0.301
+    ,
+    "args": {
+      "External id": 18666,"Record function id": 0, "Ev Idx": 233
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197164512.106,
+    "dur": 0.630
+    ,
+    "args": {
+      "External id": 18667,"Record function id": 0, "Ev Idx": 234
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197164512.402,
+    "dur": 0.243
+    ,
+    "args": {
+      "External id": 18668,"Record function id": 0, "Ev Idx": 235
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197164542.778,
+    "dur": 0.652
+    ,
+    "args": {
+      "External id": 18669,"Record function id": 0, "Ev Idx": 236
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197164543.090,
+    "dur": 0.235
+    ,
+    "args": {
+      "External id": 18670,"Record function id": 0, "Ev Idx": 237
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197164543.718,
+    "dur": 4.947
+    ,
+    "args": {
+      "External id": 18671,"Record function id": 0, "Ev Idx": 238
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197164544.044,
+    "dur": 4.539
+    ,
+    "args": {
+      "External id": 18672,"Record function id": 0, "Ev Idx": 239
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197164576.653,
+    "dur": 0.656
+    ,
+    "args": {
+      "External id": 18673,"Record function id": 0, "Ev Idx": 240
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197164576.988,
+    "dur": 0.197
+    ,
+    "args": {
+      "External id": 18674,"Record function id": 0, "Ev Idx": 241
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197164577.563,
+    "dur": 0.985
+    ,
+    "args": {
+      "External id": 18675,"Record function id": 0, "Ev Idx": 242
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197164577.984,
+    "dur": 0.349
+    ,
+    "args": {
+      "External id": 18676,"Record function id": 0, "Ev Idx": 243
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197164608.939,
+    "dur": 0.910
+    ,
+    "args": {
+      "External id": 18677,"Record function id": 0, "Ev Idx": 244
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197164609.556,
+    "dur": 0.192
+    ,
+    "args": {
+      "External id": 18678,"Record function id": 0, "Ev Idx": 245
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197164610.114,
+    "dur": 1.096
+    ,
+    "args": {
+      "External id": 18679,"Record function id": 0, "Ev Idx": 246
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197164610.848,
+    "dur": 0.289
+    ,
+    "args": {
+      "External id": 18680,"Record function id": 0, "Ev Idx": 247
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197164638.718,
+    "dur": 0.759
+    ,
+    "args": {
+      "External id": 18681,"Record function id": 0, "Ev Idx": 248
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197164639.058,
+    "dur": 0.278
+    ,
+    "args": {
+      "External id": 18682,"Record function id": 0, "Ev Idx": 249
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197164639.723,
+    "dur": 0.565
+    ,
+    "args": {
+      "External id": 18683,"Record function id": 0, "Ev Idx": 250
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197164640.042,
+    "dur": 0.158
+    ,
+    "args": {
+      "External id": 18684,"Record function id": 0, "Ev Idx": 251
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197164671.224,
+    "dur": 0.684
+    ,
+    "args": {
+      "External id": 18685,"Record function id": 0, "Ev Idx": 252
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197164671.579,
+    "dur": 0.194
+    ,
+    "args": {
+      "External id": 18686,"Record function id": 0, "Ev Idx": 253
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197164672.668,
+    "dur": 0.740
+    ,
+    "args": {
+      "External id": 18687,"Record function id": 0, "Ev Idx": 254
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197164673.036,
+    "dur": 0.165
+    ,
+    "args": {
+      "External id": 18688,"Record function id": 0, "Ev Idx": 255
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197164702.546,
+    "dur": 0.736
+    ,
+    "args": {
+      "External id": 18689,"Record function id": 0, "Ev Idx": 256
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197164702.998,
+    "dur": 0.186
+    ,
+    "args": {
+      "External id": 18690,"Record function id": 0, "Ev Idx": 257
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::select",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197164703.523,
+    "dur": 0.592
+    ,
+    "args": {
+      "External id": 18691,"Record function id": 0, "Ev Idx": 258
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197164703.818,
+    "dur": 0.168
+    ,
+    "args": {
+      "External id": 18692,"Record function id": 0, "Ev Idx": 259
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::transpose",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197164778.524,
+    "dur": 21.899
+    ,
+    "args": {
+      "External id": 18693,"Record function id": 0, "Ev Idx": 260
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197164787.750,
+    "dur": 2.768
+    ,
+    "args": {
+      "External id": 18694,"Record function id": 0, "Ev Idx": 261
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::linear",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197164865.703,
+    "dur": 1425.379
+    ,
+    "args": {
+      "External id": 18695,"Record function id": 0, "Ev Idx": 262
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::t",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197164870.963,
+    "dur": 12.428
+    ,
+    "args": {
+      "External id": 18696,"Record function id": 0, "Ev Idx": 263
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::transpose",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197164878.486,
+    "dur": 2.585
+    ,
+    "args": {
+      "External id": 18697,"Record function id": 0, "Ev Idx": 264
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197164878.922,
+    "dur": 1.977
+    ,
+    "args": {
+      "External id": 18698,"Record function id": 0, "Ev Idx": 265
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::matmul",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197164886.017,
+    "dur": 1362.076
+    ,
+    "args": {
+      "External id": 18699,"Record function id": 0, "Ev Idx": 266
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::reshape",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197164893.416,
+    "dur": 747.392
+    ,
+    "args": {
+      "External id": 18700,"Record function id": 0, "Ev Idx": 267
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::clone",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197164907.003,
+    "dur": 721.746
+    ,
+    "args": {
+      "External id": 18701,"Record function id": 0, "Ev Idx": 268
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::empty_like",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197164914.280,
+    "dur": 12.446
+    ,
+    "args": {
+      "External id": 18702,"Record function id": 0, "Ev Idx": 269
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::empty",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197164917.925,
+    "dur": 8.303
+    ,
+    "args": {
+      "External id": 18703,"Record function id": 0, "Ev Idx": 270
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::copy_",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197164930.353,
+    "dur": 697.677
+    ,
+    "args": {
+      "External id": 18704,"Record function id": 0, "Ev Idx": 271
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::_unsafe_view",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197165632.271,
+    "dur": 8.245
+    ,
+    "args": {
+      "External id": 18705,"Record function id": 0, "Ev Idx": 272
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::mm",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197165644.933,
+    "dur": 599.443
+    ,
+    "args": {
+      "External id": 18706,"Record function id": 0, "Ev Idx": 273
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::resolve_conj",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197165661.825,
+    "dur": 1.707
+    ,
+    "args": {
+      "External id": 18707,"Record function id": 0, "Ev Idx": 274
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::resolve_conj",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197165664.768,
+    "dur": 0.062
+    ,
+    "args": {
+      "External id": 18708,"Record function id": 0, "Ev Idx": 275
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::_unsafe_view",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197166245.210,
+    "dur": 0.793
+    ,
+    "args": {
+      "External id": 18709,"Record function id": 0, "Ev Idx": 276
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::add_",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197166255.555,
+    "dur": 35.059
+    ,
+    "args": {
+      "External id": 18710,"Record function id": 0, "Ev Idx": 277
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::add",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197166331.254,
+    "dur": 80.585
+    ,
+    "args": {
+      "External id": 18711,"Record function id": 0, "Ev Idx": 278
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::linear",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197166442.075,
+    "dur": 89.664
+    ,
+    "args": {
+      "External id": 18712,"Record function id": 0, "Ev Idx": 279
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::view",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197166444.966,
+    "dur": 6.427
+    ,
+    "args": {
+      "External id": 18713,"Record function id": 0, "Ev Idx": 280
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::t",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197166452.481,
+    "dur": 6.042
+    ,
+    "args": {
+      "External id": 18714,"Record function id": 0, "Ev Idx": 281
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::transpose",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197166453.753,
+    "dur": 4.003
+    ,
+    "args": {
+      "External id": 18715,"Record function id": 0, "Ev Idx": 282
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197166454.740,
+    "dur": 2.850
+    ,
+    "args": {
+      "External id": 18716,"Record function id": 0, "Ev Idx": 283
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::addmm",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197166461.375,
+    "dur": 68.422
+    ,
+    "args": {
+      "External id": 18717,"Record function id": 0, "Ev Idx": 284
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::expand",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197166472.122,
+    "dur": 4.476
+    ,
+    "args": {
+      "External id": 18718,"Record function id": 0, "Ev Idx": 285
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197166474.790,
+    "dur": 1.676
+    ,
+    "args": {
+      "External id": 18719,"Record function id": 0, "Ev Idx": 286
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::copy_",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197166477.827,
+    "dur": 11.500
+    ,
+    "args": {
+      "External id": 18720,"Record function id": 0, "Ev Idx": 287
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::resolve_conj",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197166490.936,
+    "dur": 0.133
+    ,
+    "args": {
+      "External id": 18721,"Record function id": 0, "Ev Idx": 288
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::resolve_conj",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197166491.502,
+    "dur": 0.053
+    ,
+    "args": {
+      "External id": 18722,"Record function id": 0, "Ev Idx": 289
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::_unsafe_view",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197166530.869,
+    "dur": 0.595
+    ,
+    "args": {
+      "External id": 18723,"Record function id": 0, "Ev Idx": 290
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::unflatten",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197166553.161,
+    "dur": 5.212
+    ,
+    "args": {
+      "External id": 18724,"Record function id": 0, "Ev Idx": 291
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::view",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197166555.602,
+    "dur": 2.545
+    ,
+    "args": {
+      "External id": 18725,"Record function id": 0, "Ev Idx": 292
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::transpose",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197166562.265,
+    "dur": 3.667
+    ,
+    "args": {
+      "External id": 18726,"Record function id": 0, "Ev Idx": 293
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197166563.466,
+    "dur": 0.884
+    ,
+    "args": {
+      "External id": 18727,"Record function id": 0, "Ev Idx": 294
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::linear",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197166577.491,
+    "dur": 58.630
+    ,
+    "args": {
+      "External id": 18728,"Record function id": 0, "Ev Idx": 295
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::view",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197166577.836,
+    "dur": 0.753
+    ,
+    "args": {
+      "External id": 18729,"Record function id": 0, "Ev Idx": 296
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::t",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197166578.998,
+    "dur": 3.357
+    ,
+    "args": {
+      "External id": 18730,"Record function id": 0, "Ev Idx": 297
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::transpose",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197166579.494,
+    "dur": 2.137
+    ,
+    "args": {
+      "External id": 18731,"Record function id": 0, "Ev Idx": 298
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197166579.867,
+    "dur": 1.683
+    ,
+    "args": {
+      "External id": 18732,"Record function id": 0, "Ev Idx": 299
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::addmm",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197166582.736,
+    "dur": 52.041
+    ,
+    "args": {
+      "External id": 18733,"Record function id": 0, "Ev Idx": 300
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::expand",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197166585.649,
+    "dur": 2.390
+    ,
+    "args": {
+      "External id": 18734,"Record function id": 0, "Ev Idx": 301
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197166586.122,
+    "dur": 1.825
+    ,
+    "args": {
+      "External id": 18735,"Record function id": 0, "Ev Idx": 302
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::copy_",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197166588.534,
+    "dur": 21.707
+    ,
+    "args": {
+      "External id": 18736,"Record function id": 0, "Ev Idx": 303
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::resolve_conj",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197166610.661,
+    "dur": 0.094
+    ,
+    "args": {
+      "External id": 18737,"Record function id": 0, "Ev Idx": 304
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::resolve_conj",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197166611.046,
+    "dur": 0.054
+    ,
+    "args": {
+      "External id": 18738,"Record function id": 0, "Ev Idx": 305
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::_unsafe_view",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197166635.506,
+    "dur": 0.426
+    ,
+    "args": {
+      "External id": 18739,"Record function id": 0, "Ev Idx": 306
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::unflatten",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197166640.341,
+    "dur": 1.751
+    ,
+    "args": {
+      "External id": 18740,"Record function id": 0, "Ev Idx": 307
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::view",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197166640.882,
+    "dur": 1.039
+    ,
+    "args": {
+      "External id": 18741,"Record function id": 0, "Ev Idx": 308
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::transpose",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197166644.313,
+    "dur": 1.603
+    ,
+    "args": {
+      "External id": 18742,"Record function id": 0, "Ev Idx": 309
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197166644.958,
+    "dur": 0.483
+    ,
+    "args": {
+      "External id": 18743,"Record function id": 0, "Ev Idx": 310
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::transpose",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197166648.495,
+    "dur": 1.264
+    ,
+    "args": {
+      "External id": 18744,"Record function id": 0, "Ev Idx": 311
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197166648.967,
+    "dur": 0.456
+    ,
+    "args": {
+      "External id": 18745,"Record function id": 0, "Ev Idx": 312
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::matmul",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197166658.632,
+    "dur": 590.684
+    ,
+    "args": {
+      "External id": 18746,"Record function id": 0, "Ev Idx": 313
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::expand",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197166661.370,
+    "dur": 8.324
+    ,
+    "args": {
+      "External id": 18747,"Record function id": 0, "Ev Idx": 314
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197166664.521,
+    "dur": 2.987
+    ,
+    "args": {
+      "External id": 18748,"Record function id": 0, "Ev Idx": 315
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::reshape",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197166670.845,
+    "dur": 118.940
+    ,
+    "args": {
+      "External id": 18749,"Record function id": 0, "Ev Idx": 316
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::clone",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197166674.095,
+    "dur": 112.491
+    ,
+    "args": {
+      "External id": 18750,"Record function id": 0, "Ev Idx": 317
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::empty_like",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197166676.872,
+    "dur": 5.864
+    ,
+    "args": {
+      "External id": 18751,"Record function id": 0, "Ev Idx": 318
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::empty",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197166678.649,
+    "dur": 3.814
+    ,
+    "args": {
+      "External id": 18752,"Record function id": 0, "Ev Idx": 319
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::copy_",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197166683.205,
+    "dur": 102.926
+    ,
+    "args": {
+      "External id": 18753,"Record function id": 0, "Ev Idx": 320
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::_unsafe_view",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197166787.476,
+    "dur": 1.936
+    ,
+    "args": {
+      "External id": 18754,"Record function id": 0, "Ev Idx": 321
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::expand",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197166790.630,
+    "dur": 2.098
+    ,
+    "args": {
+      "External id": 18755,"Record function id": 0, "Ev Idx": 322
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197166791.644,
+    "dur": 0.610
+    ,
+    "args": {
+      "External id": 18756,"Record function id": 0, "Ev Idx": 323
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::reshape",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197166793.093,
+    "dur": 99.958
+    ,
+    "args": {
+      "External id": 18757,"Record function id": 0, "Ev Idx": 324
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::clone",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197166793.934,
+    "dur": 94.057
+    ,
+    "args": {
+      "External id": 18758,"Record function id": 0, "Ev Idx": 325
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::empty_like",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197166795.644,
+    "dur": 3.742
+    ,
+    "args": {
+      "External id": 18759,"Record function id": 0, "Ev Idx": 326
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::empty",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197166795.973,
+    "dur": 3.196
+    ,
+    "args": {
+      "External id": 18760,"Record function id": 0, "Ev Idx": 327
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::copy_",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197166799.760,
+    "dur": 87.876
+    ,
+    "args": {
+      "External id": 18761,"Record function id": 0, "Ev Idx": 328
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::_unsafe_view",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197166889.840,
+    "dur": 2.952
+    ,
+    "args": {
+      "External id": 18762,"Record function id": 0, "Ev Idx": 329
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::bmm",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197166896.187,
+    "dur": 349.249
+    ,
+    "args": {
+      "External id": 18763,"Record function id": 0, "Ev Idx": 330
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::resolve_conj",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197166905.951,
+    "dur": 0.051
+    ,
+    "args": {
+      "External id": 18764,"Record function id": 0, "Ev Idx": 331
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::resolve_conj",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197166907.484,
+    "dur": 0.048
+    ,
+    "args": {
+      "External id": 18765,"Record function id": 0, "Ev Idx": 332
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::_unsafe_view",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197167246.452,
+    "dur": 1.188
+    ,
+    "args": {
+      "External id": 18766,"Record function id": 0, "Ev Idx": 333
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::div",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197167280.424,
+    "dur": 111.178
+    ,
+    "args": {
+      "External id": 18767,"Record function id": 0, "Ev Idx": 334
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::to",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197167291.021,
+    "dur": 23.445
+    ,
+    "args": {
+      "External id": 18768,"Record function id": 0, "Ev Idx": 335
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::_to_copy",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197167294.894,
+    "dur": 19.391
+    ,
+    "args": {
+      "External id": 18769,"Record function id": 0, "Ev Idx": 336
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::empty_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197167302.719,
+    "dur": 6.786
+    ,
+    "args": {
+      "External id": 18770,"Record function id": 0, "Ev Idx": 337
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::copy_",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197167309.988,
+    "dur": 3.722
+    ,
+    "args": {
+      "External id": 18771,"Record function id": 0, "Ev Idx": 338
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::softmax",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197167409.352,
+    "dur": 385.638
+    ,
+    "args": {
+      "External id": 18772,"Record function id": 0, "Ev Idx": 339
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::_softmax",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197167413.714,
+    "dur": 380.239
+    ,
+    "args": {
+      "External id": 18773,"Record function id": 0, "Ev Idx": 340
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::linear",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197167818.449,
+    "dur": 59.607
+    ,
+    "args": {
+      "External id": 18774,"Record function id": 0, "Ev Idx": 341
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::view",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197167819.342,
+    "dur": 2.335
+    ,
+    "args": {
+      "External id": 18775,"Record function id": 0, "Ev Idx": 342
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::t",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197167822.578,
+    "dur": 4.430
+    ,
+    "args": {
+      "External id": 18776,"Record function id": 0, "Ev Idx": 343
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::transpose",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197167824.263,
+    "dur": 2.304
+    ,
+    "args": {
+      "External id": 18777,"Record function id": 0, "Ev Idx": 344
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197167825.317,
+    "dur": 1.040
+    ,
+    "args": {
+      "External id": 18778,"Record function id": 0, "Ev Idx": 345
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::addmm",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197167828.551,
+    "dur": 46.042
+    ,
+    "args": {
+      "External id": 18779,"Record function id": 0, "Ev Idx": 346
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::expand",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197167831.401,
+    "dur": 1.755
+    ,
+    "args": {
+      "External id": 18780,"Record function id": 0, "Ev Idx": 347
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197167832.448,
+    "dur": 0.589
+    ,
+    "args": {
+      "External id": 18781,"Record function id": 0, "Ev Idx": 348
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::copy_",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197167833.855,
+    "dur": 13.928
+    ,
+    "args": {
+      "External id": 18782,"Record function id": 0, "Ev Idx": 349
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::resolve_conj",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197167849.832,
+    "dur": 0.199
+    ,
+    "args": {
+      "External id": 18783,"Record function id": 0, "Ev Idx": 350
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::resolve_conj",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197167850.831,
+    "dur": 0.052
+    ,
+    "args": {
+      "External id": 18784,"Record function id": 0, "Ev Idx": 351
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::_unsafe_view",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197167876.776,
+    "dur": 1.025
+    ,
+    "args": {
+      "External id": 18785,"Record function id": 0, "Ev Idx": 352
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::unflatten",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197167887.228,
+    "dur": 4.750
+    ,
+    "args": {
+      "External id": 18786,"Record function id": 0, "Ev Idx": 353
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::view",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197167888.574,
+    "dur": 3.144
+    ,
+    "args": {
+      "External id": 18787,"Record function id": 0, "Ev Idx": 354
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::transpose",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197167895.572,
+    "dur": 2.141
+    ,
+    "args": {
+      "External id": 18788,"Record function id": 0, "Ev Idx": 355
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197167896.462,
+    "dur": 0.511
+    ,
+    "args": {
+      "External id": 18789,"Record function id": 0, "Ev Idx": 356
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::matmul",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197167902.306,
+    "dur": 198.226
+    ,
+    "args": {
+      "External id": 18790,"Record function id": 0, "Ev Idx": 357
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::expand",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197167903.345,
+    "dur": 3.508
+    ,
+    "args": {
+      "External id": 18791,"Record function id": 0, "Ev Idx": 358
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197167904.525,
+    "dur": 1.557
+    ,
+    "args": {
+      "External id": 18792,"Record function id": 0, "Ev Idx": 359
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::reshape",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197167907.429,
+    "dur": 3.943
+    ,
+    "args": {
+      "External id": 18793,"Record function id": 0, "Ev Idx": 360
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::view",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197167907.839,
+    "dur": 3.360
+    ,
+    "args": {
+      "External id": 18794,"Record function id": 0, "Ev Idx": 361
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::expand",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197167912.157,
+    "dur": 2.641
+    ,
+    "args": {
+      "External id": 18795,"Record function id": 0, "Ev Idx": 362
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197167913.881,
+    "dur": 0.467
+    ,
+    "args": {
+      "External id": 18796,"Record function id": 0, "Ev Idx": 363
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::reshape",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197167915.451,
+    "dur": 42.040
+    ,
+    "args": {
+      "External id": 18797,"Record function id": 0, "Ev Idx": 364
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::clone",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197167917.040,
+    "dur": 37.689
+    ,
+    "args": {
+      "External id": 18798,"Record function id": 0, "Ev Idx": 365
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::empty_like",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197167919.467,
+    "dur": 3.077
+    ,
+    "args": {
+      "External id": 18799,"Record function id": 0, "Ev Idx": 366
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::empty",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197167920.485,
+    "dur": 1.820
+    ,
+    "args": {
+      "External id": 18800,"Record function id": 0, "Ev Idx": 367
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::copy_",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197167922.972,
+    "dur": 31.396
+    ,
+    "args": {
+      "External id": 18801,"Record function id": 0, "Ev Idx": 368
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::_unsafe_view",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197167955.501,
+    "dur": 1.703
+    ,
+    "args": {
+      "External id": 18802,"Record function id": 0, "Ev Idx": 369
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::bmm",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197167959.257,
+    "dur": 131.921
+    ,
+    "args": {
+      "External id": 18803,"Record function id": 0, "Ev Idx": 370
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::resolve_conj",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197167964.394,
+    "dur": 0.092
+    ,
+    "args": {
+      "External id": 18804,"Record function id": 0, "Ev Idx": 371
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::resolve_conj",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197167965.008,
+    "dur": 0.047
+    ,
+    "args": {
+      "External id": 18805,"Record function id": 0, "Ev Idx": 372
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::_unsafe_view",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197168096.978,
+    "dur": 1.548
+    ,
+    "args": {
+      "External id": 18806,"Record function id": 0, "Ev Idx": 373
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::transpose",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197168106.752,
+    "dur": 4.506
+    ,
+    "args": {
+      "External id": 18807,"Record function id": 0, "Ev Idx": 374
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197168108.135,
+    "dur": 2.043
+    ,
+    "args": {
+      "External id": 18808,"Record function id": 0, "Ev Idx": 375
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::flatten",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197168124.376,
+    "dur": 115.004
+    ,
+    "args": {
+      "External id": 18809,"Record function id": 0, "Ev Idx": 376
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::clone",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197168128.490,
+    "dur": 107.362
+    ,
+    "args": {
+      "External id": 18810,"Record function id": 0, "Ev Idx": 377
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::empty_like",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197168129.534,
+    "dur": 2.250
+    ,
+    "args": {
+      "External id": 18811,"Record function id": 0, "Ev Idx": 378
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::empty",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197168130.299,
+    "dur": 1.190
+    ,
+    "args": {
+      "External id": 18812,"Record function id": 0, "Ev Idx": 379
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::copy_",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197168132.994,
+    "dur": 102.544
+    ,
+    "args": {
+      "External id": 18813,"Record function id": 0, "Ev Idx": 380
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::_unsafe_view",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197168236.360,
+    "dur": 2.285
+    ,
+    "args": {
+      "External id": 18814,"Record function id": 0, "Ev Idx": 381
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::linear",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197168259.461,
+    "dur": 65.150
+    ,
+    "args": {
+      "External id": 18815,"Record function id": 0, "Ev Idx": 382
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::view",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197168260.107,
+    "dur": 2.823
+    ,
+    "args": {
+      "External id": 18816,"Record function id": 0, "Ev Idx": 383
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::t",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197168263.489,
+    "dur": 5.108
+    ,
+    "args": {
+      "External id": 18817,"Record function id": 0, "Ev Idx": 384
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::transpose",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197168264.464,
+    "dur": 3.612
+    ,
+    "args": {
+      "External id": 18818,"Record function id": 0, "Ev Idx": 385
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197168266.203,
+    "dur": 1.682
+    ,
+    "args": {
+      "External id": 18819,"Record function id": 0, "Ev Idx": 386
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::addmm",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197168269.884,
+    "dur": 50.908
+    ,
+    "args": {
+      "External id": 18820,"Record function id": 0, "Ev Idx": 387
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::expand",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197168274.016,
+    "dur": 3.820
+    ,
+    "args": {
+      "External id": 18821,"Record function id": 0, "Ev Idx": 388
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197168276.130,
+    "dur": 1.516
+    ,
+    "args": {
+      "External id": 18822,"Record function id": 0, "Ev Idx": 389
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::copy_",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197168278.772,
+    "dur": 8.960
+    ,
+    "args": {
+      "External id": 18823,"Record function id": 0, "Ev Idx": 390
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::resolve_conj",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197168288.471,
+    "dur": 0.069
+    ,
+    "args": {
+      "External id": 18824,"Record function id": 0, "Ev Idx": 391
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::resolve_conj",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197168290.151,
+    "dur": 0.051
+    ,
+    "args": {
+      "External id": 18825,"Record function id": 0, "Ev Idx": 392
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::_unsafe_view",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197168322.288,
+    "dur": 1.770
+    ,
+    "args": {
+      "External id": 18826,"Record function id": 0, "Ev Idx": 393
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::mean",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197168339.735,
+    "dur": 80.555
+    ,
+    "args": {
+      "External id": 18827,"Record function id": 0, "Ev Idx": 394
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::sum",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197168351.226,
+    "dur": 37.689
+    ,
+    "args": {
+      "External id": 18828,"Record function id": 0, "Ev Idx": 395
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197168357.271,
+    "dur": 1.835
+    ,
+    "args": {
+      "External id": 18829,"Record function id": 0, "Ev Idx": 396
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::fill_",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197168369.349,
+    "dur": 6.540
+    ,
+    "args": {
+      "External id": 18830,"Record function id": 0, "Ev Idx": 397
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::div_",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197168390.946,
+    "dur": 28.908
+    ,
+    "args": {
+      "External id": 18831,"Record function id": 0, "Ev Idx": 398
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::div_",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197168398.253,
+    "dur": 21.294
+    ,
+    "args": {
+      "External id": 18832,"Record function id": 0, "Ev Idx": 399
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::to",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197168403.453,
+    "dur": 12.133
+    ,
+    "args": {
+      "External id": 18833,"Record function id": 0, "Ev Idx": 400
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::_to_copy",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197168405.232,
+    "dur": 10.173
+    ,
+    "args": {
+      "External id": 18834,"Record function id": 0, "Ev Idx": 401
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::empty_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197168409.330,
+    "dur": 2.939
+    ,
+    "args": {
+      "External id": 18835,"Record function id": 0, "Ev Idx": 402
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::copy_",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197168412.668,
+    "dur": 2.522
+    ,
+    "args": {
+      "External id": 18836,"Record function id": 0, "Ev Idx": 403
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::linear",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197168433.401,
+    "dur": 54.409
+    ,
+    "args": {
+      "External id": 18837,"Record function id": 0, "Ev Idx": 404
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::t",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197168433.848,
+    "dur": 2.659
+    ,
+    "args": {
+      "External id": 18838,"Record function id": 0, "Ev Idx": 405
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::transpose",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197168434.714,
+    "dur": 1.169
+    ,
+    "args": {
+      "External id": 18839,"Record function id": 0, "Ev Idx": 406
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197168435.239,
+    "dur": 0.500
+    ,
+    "args": {
+      "External id": 18840,"Record function id": 0, "Ev Idx": 407
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::addmm",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197168436.924,
+    "dur": 50.247
+    ,
+    "args": {
+      "External id": 18841,"Record function id": 0, "Ev Idx": 408
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::expand",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197168439.371,
+    "dur": 16.850
+    ,
+    "args": {
+      "External id": 18842,"Record function id": 0, "Ev Idx": 409
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197168439.927,
+    "dur": 16.162
+    ,
+    "args": {
+      "External id": 18843,"Record function id": 0, "Ev Idx": 410
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::copy_",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197168456.751,
+    "dur": 10.391
+    ,
+    "args": {
+      "External id": 18844,"Record function id": 0, "Ev Idx": 411
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::resolve_conj",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197168467.544,
+    "dur": 0.085
+    ,
+    "args": {
+      "External id": 18845,"Record function id": 0, "Ev Idx": 412
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::resolve_conj",
+    "pid": 14123,
+    "tid": 14123,
+    "ts": 6392197168469.870,
+    "dur": 0.080
+    ,
+    "args": {
+      "External id": 18846,"Record function id": 0, "Ev Idx": 413
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "Trace",
+    "name": "PyTorch Profiler (0)",
+    "pid": "Spans",
+    "tid": "PyTorch Profiler",
+    "ts": 6392197161495.005,
+    "dur": 7043.412
+    ,
+    "args": {
+      "Op count": 0
+    }
+  },
+  {
+    "ph": "M",
+    "name": "process_sort_index",
+    "ts": 6392197161495.005,
+    "pid": "Spans",
+    "tid": 0,
+    "args": {
+      "sort_index": 536870912
+    }
+  },
+  {
+    "ph": "i",
+    
+    "s": "g",
+    "name": "Iteration Start: PyTorch Profiler",
+    "pid": "Traces",
+    "tid": "Trace PyTorch Profiler",
+    "ts": 6392197161495.005
+    
+  },
+  {
+    "ph": "i",
+    
+    "s": "g",
+    "name": "Record Window End",
+    "pid": "",
+    "tid": "",
+    "ts": 6392197169608.849
+    
+  }
+  ],"traceName": "results/exp4_cpu_test/trace_basic.json" }

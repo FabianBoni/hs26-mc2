@@ -1,0 +1,49 @@
+{
+  "repeats": 10,
+  "profile_steps": 5,
+  "torchvision": "0.26.0+cu128",
+  "implementation": "manual_eager",
+  "phase_clock": "cuda_events",
+  "device": "cuda:0",
+  "cpu": "AMD EPYC 7551P 32-Core Processor",
+  "node": "calc-g-002",
+  "python": "3.12.3",
+  "torch": "2.11.0+cu128",
+  "cuda": "12.8",
+  "threads": 4,
+  "precision": "highest",
+  "dtype": "float32",
+  "autocast": false,
+  "seed": 42,
+  "lr": 0.001,
+  "warmup": 15,
+  "steps": 100,
+  "optimizer": "Adam",
+  "hashes": {
+    "smallvit.py": "f688c810852ab4c6fe449bb6996585e74c8fd3dd6e4fee75c3dc0f2fd08ec29e",
+    "inputs.pt": "be7735a05fc686cbdf67ff29c4451ef1e35d7dcfbe74af7bf31c46ad82dfa103",
+    "benchmark.py": "caef25c2464892e0ba667c3695740cbaa8fc9890a424aba4dbd772594b1db929"
+  },
+  "slurm": {
+    "JOB_ID": "296455",
+    "JOB_ACCOUNT": "fabian_boni_students_fhnw",
+    "CLUSTER_NAME": "cluster",
+    "JOB_QOS": "normal",
+    "NTASKS": "1",
+    "GPUS_ON_NODE": "1",
+    "CPUS_PER_TASK": "4",
+    "JOB_GPUS": "0",
+    "MEM_PER_NODE": "8192",
+    "JOB_PARTITION": "performance",
+    "JOB_NODELIST": "calc-g-002"
+  },
+  "gpu": "NVIDIA GeForce RTX 2080 Ti",
+  "capability": [
+    7,
+    5
+  ],
+  "device_count": 1,
+  "cudnn": 91900,
+  "vram_bytes": 11362697216,
+  "visible": "0"
+}
