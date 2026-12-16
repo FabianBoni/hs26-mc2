@@ -1,19 +1,26 @@
-/data/places365/
+# Places365, private model inputs and exports for cluster jobs
+/data/*
+!/data/README.md
+inputs.pt
+places.pt
+train.tar
+/hyp
+/provenance.txt
+
+# Local environments and caches
 .venv/
+.overlay/
 __pycache__/
 *.py[cod]
 .ipynb_checkpoints/
 .ruff_cache/
+.pytest_cache/
 wandb/
+
+# Keep compact inputs under comparisons/ visible to Git.
 Results/*/run-*/
 Results/*/*.log
-
-Results/Experiment 4/validation-*/
-Results/Experiment 4/slurm-*.err
-
-/data/places.pt
-Results/Experiment 5/slurm-*.err
-
-# Private exports for rerunning the experiments
-/data/inputs.pt
-/data/train.tar
+Results/*/slurm-*.err
+Results/*/validation-*/
+/slurm-*.out
+/slurm-*.err

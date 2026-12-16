@@ -17,7 +17,9 @@ I used pinned memory, a prefetch factor of two for positive worker counts and no
 
 I captured 25 layers and 23 operations per TorchLens forward at zero and eight workers. I used host-side operation timings and separate native traces for device work. I retained six steps per trace at zero, four and eight workers. The first step at eight workers lacks GPU copy records. I compared steps 2–6 in all three traces and verified ten copy records per interval. I cannot attribute every gap to loading, distinguish cold reads from cache hits or isolate worker startup from queue filling.
 
-I verified all 30 windows, the five sample orders, worker PID counts, the GPU UUID, the transferred artifact hashes and all 16 notebook figures. I preserved the original hypotheses and left their evaluation and the conclusion open.
+I verified all 30 windows, the five sample orders, worker PID counts, the GPU UUID, the transferred artifact hashes and all 16 notebook figures. I evaluated all six hypotheses and completed the interpretation, limitations, conclusion and final reflection in [Experiment 8](../../Experiment%208/experiment_8.ipynb).
+
+I found support for H1 and H4. H2 holds for the combined effect of workers and prefetching. The near-proportional throughput gains from two to eight workers did not support H3. H5 and H6 remain inconclusive because I observed neither a slowdown nor a transition to GPU-bound training. At four workers, local scratch delivered 5.43 times the throughput of shared storage. I account for the 165.85 s staging cost separately.
 
 I implemented the job in `cluster/exp8.sh` and `src/experiments/exp8.py`. I added `exp8_inputs.py`, `exp8_dataset.py`, `exp8_monitor.py`, `exp8_traces.py` and `exp8_report.py` under `src/utils/`. I kept the exact run metadata and a reverse patch for post-run style edits in [the reporting inputs](comparisons/296520/inputs/).
 

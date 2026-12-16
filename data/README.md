@@ -1,6 +1,6 @@
 # Private SmallViT inputs
 
-I need no dataset files for reporting. The existing tracked `data/inputs.pt` contains transformed Places365 images and initial weights. An ignore rule cannot remove a tracked file. I exclude it from the submission copy and keep the original local file intact. The historical Experiment 1 notebook and its preview PNGs also show an example image and a patch.
+I need no dataset files for reporting. I keep `data/inputs.pt` (transformed Places365 images and initial weights), the dataset and other exports local. Git ignores everything under `data/` except this guide. Removing the tensor from the index leaves the original file on disk and earlier commits unchanged. The historical Experiment 1 notebook and its preview PNGs also show an example image and a patch.
 
 ## Regenerate inputs for a new run
 
