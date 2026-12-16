@@ -1,0 +1,44 @@
+{
+  "args": {
+    "experiment": "exp4",
+    "run": true,
+    "source": "/mnt/nas05/clusterdata01/home2/fabian_boni_students_fhnw/hs26-mc2/exp4-20261214/data",
+    "device": "cuda",
+    "batches": [
+      64
+    ],
+    "steps": 5,
+    "warmup": 3,
+    "repeats": 3,
+    "threads": 4,
+    "trace": true,
+    "out": "Results/Experiment 4/run-gpu-296464"
+  },
+  "versions": {
+    "torch": "2.11.0+cu128",
+    "torchvision": "0.26.0+cu128",
+    "torchlens": "3.0.3"
+  },
+  "python": "3.12.3",
+  "host": "calc-g-010",
+  "cpu": "x86_64",
+  "threads": 4,
+  "seed": 42,
+  "lr": 0.001,
+  "cuda": "12.8",
+  "precision": "highest",
+  "slurm": {
+    "JOB_ID": "296464",
+    "CPUS_PER_TASK": "4",
+    "JOB_GPUS": "3",
+    "JOB_PARTITION": "performance",
+    "MEM_PER_NODE": "8192",
+    "NTASKS": "1"
+  },
+  "hashes": {
+    "inputs.pt": "be7735a05fc686cbdf67ff29c4451ef1e35d7dcfbe74af7bf31c46ad82dfa103",
+    "smallvit.py": "f688c810852ab4c6fe449bb6996585e74c8fd3dd6e4fee75c3dc0f2fd08ec29e"
+  },
+  "gpu": "NVIDIA RTX A4500",
+  "vram": 21072052224
+}

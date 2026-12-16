@@ -1,9 +1,8 @@
-import gzip
-import json
-
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+
+from src.utils.reporting import read_json
 
 
 def union(intervals):
@@ -25,13 +24,7 @@ def overlap(left, right):
 
 
 def trace(folder):
-    path = folder / "trace.json"
-    content = (
-        path.read_bytes()
-        if path.exists()
-        else gzip.decompress((folder / "trace.json.gz").read_bytes())
-    )
-    events = json.loads(content)["traceEvents"]
+    events = read_json(folder / "trace.json")["traceEvents"]
     spans = [e for e in events if e.get("ph") == "X" and e.get("dur", 0) > 0]
     (window,) = [
         e for e in spans if e["name"] == "pipeline" and e["cat"] == "user_annotation"

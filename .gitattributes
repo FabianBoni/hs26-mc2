@@ -1,0 +1,4 @@
+# Keep measured bytes, including mixed CSV line endings, identical on checkout.
+Results/** -text
+src/**/*.py text eol=lf
+cluster/*.sh text eol=lf

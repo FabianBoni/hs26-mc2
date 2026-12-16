@@ -128,7 +128,7 @@ def lens(run, target):
             "capture.json",
         ):
             shutil.copyfile(source / name, folder / name)
-        render_graph(folder)
+        render_graph(source, folder)
         frame = pd.read_csv(folder / "torchlens_operations.csv")
         frames.append(frame.set_index("label", verify_integrity=True))
     fields = [

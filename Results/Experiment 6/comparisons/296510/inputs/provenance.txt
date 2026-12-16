@@ -1,0 +1,25 @@
+f66dc371515fec93b83910e1279ab3650e10217b
+ M .gitignore
+ M "Experiment 5/experiment_5.ipynb"
+ M "Experiment 6/experiment_6.ipynb"
+ M README.md
+ M src/experiments/exp5.py
+ M src/experiments/exp6.py
+?? "Results/Experiment 5/accounting-296504.psv"
+?? "Results/Experiment 5/comparisons/"
+?? "Results/Experiment 5/measurements-296504.sha256"
+?? cluster/exp5.sh
+?? cluster/exp6.sh
+?? src/utils/exp5_inputs.py
+?? src/utils/exp5_report.py
+?? src/utils/gpu_samples.py
+0a8c36f0f3ebf793274693f6c2818d28a2238faad1242aaf01c4a81681c17e29  src/experiments/exp5.py
+4f9e524dbe4dbff0cd0dc47755e7999758c86d9e2e0fc8c0914e03dba898fdae  src/experiments/exp6.py
+93a20eee63100948220a7a8d4745e39fca6ebe5582fa1c9a82fe50ca31d2c129  src/utils/benchmarking.py
+f688c810852ab4c6fe449bb6996585e74c8fd3dd6e4fee75c3dc0f2fd08ec29e  src/utils/smallvit.py
+f6ceb54ccf5e5264dc7e0814527417082f9bbd4909fb2f5f635cd927720e5cdf  src/utils/paths.py
+053a2bf79e012e5f1eef776332197c89e4984d077a459c0a2f60d44572bcd6f3  src/utils/gpu_samples.py
+9cd500e557ee8dc55be9733a93b8ddb33156064d1ba3063216188e2e55e5b4c2  cluster/exp6.sh
+be7735a05fc686cbdf67ff29c4451ef1e35d7dcfbe74af7bf31c46ad82dfa103  data/inputs.pt
+07d648cb3f4527a1d5304d7aa03c5dd224a5757788623415fca8ddecbd9f1ce2  data/places.pt
+768d82706bab51d43c97c24df1177a2a62fb83279272d04f789975f52eea0814  hyp

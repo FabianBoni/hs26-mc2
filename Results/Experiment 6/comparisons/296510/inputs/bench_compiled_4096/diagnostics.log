@@ -1,0 +1,5 @@
+/home2/fabian_boni_students_fhnw/envs/hs26-mc2-exp3/lib/python3.12/site-packages/torch/_inductor/fx_passes/fuse_attention.py:822: UserWarning: TensorFloat32 tensor cores for float32 matrix multiplication available but not enabled. Skipping pattern matching to fused flash-attention. Consider setting `torch.set_float32_matmul_precision('high')` for better performance.
+  warnings.warn(
+/home2/fabian_boni_students_fhnw/envs/hs26-mc2-exp3/lib/python3.12/site-packages/torch/_inductor/compile_fx.py:322: UserWarning: TensorFloat32 tensor cores for float32 matrix multiplication available but not enabled. Consider setting `torch.set_float32_matmul_precision('high')` for better performance.
+  warnings.warn(
+W1214 21:11:32.465000 829525 /mnt/nas05/clusterdata01/home2/fabian_boni_students_fhnw/envs/hs26-mc2-exp3/lib/python3.12/site-packages/torch/_inductor/utils.py:1731] [0/0] Not enough SMs to use max_autotune_gemm mode

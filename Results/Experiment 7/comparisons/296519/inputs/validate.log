@@ -1,0 +1,4 @@
+[W1214 21:42:33.558105205 sdp_utils_cpp.h:91] Warning: Expected query, key and value to all be of dtype: {Half, BFloat16}. Got Query dtype: float, Key dtype: float, and Value dtype: float instead. (function check_tensor_dtype)
+[W1214 21:42:33.694948742 sdp_utils_cpp.h:91] Warning: Expected query, key and value to all be of dtype: {Half, BFloat16}. Got Query dtype: float, Key dtype: float, and Value dtype: float instead. (function check_tensor_dtype)
+[W1214 21:42:33.219932331 sdp_utils_cpp.h:91] Warning: Expected query, key and value to all be of dtype: {Half, BFloat16}. Got Query dtype: float, Key dtype: float, and Value dtype: float instead. (function check_tensor_dtype)
+[W1214 21:42:33.326695259 sdp_utils_cpp.h:91] Warning: Expected query, key and value to all be of dtype: {Half, BFloat16}. Got Query dtype: float, Key dtype: float, and Value dtype: float instead. (function check_tensor_dtype)

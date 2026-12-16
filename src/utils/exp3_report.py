@@ -4,6 +4,7 @@ import math
 import matplotlib.pyplot as plt
 import pandas as pd
 
+from src.utils.reporting import read_json
 from src.utils.results import table
 
 PHASES = ["forward_loss_ms", "backward_ms", "optimizer_ms"]
@@ -114,7 +115,7 @@ def read_run(folder, device):
 
 
 def trace_events(folder, batch):
-    trace = json.loads((folder / f"trace_{batch}.json").read_text())
+    trace = read_json(folder / f"trace_{batch}.json")
     return [
         event
         for event in trace["traceEvents"]

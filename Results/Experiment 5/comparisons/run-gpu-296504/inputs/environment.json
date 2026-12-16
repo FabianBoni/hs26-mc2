@@ -1,0 +1,13 @@
+{
+  "job": "296504",
+  "node": "calc-g-002",
+  "cpu": "AMD EPYC 7551P 32-Core Processor",
+  "gpu": "NVIDIA GeForce RTX 2080 Ti",
+  "uuid": "GPU-e586db22-f7a1-fca6-64a1-4545d0663ea7",
+  "visible": "0",
+  "total_mib": 10836.3125,
+  "cuda": "12.8",
+  "torch": "2.11.0+cu128",
+  "python": "3.12.3",
+  "threads": 4
+}

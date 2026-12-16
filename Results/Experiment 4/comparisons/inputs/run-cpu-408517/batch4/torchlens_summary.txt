@@ -1,0 +1,6 @@
+Trace smallvit_27: SmallViT, 25 layers, 23 ops, NaN/Inf not checked
+  model     6 submodules, 11,405 params in 13 tensors
+  captured  34.7 ms (33.6 ms of it logging), seed 42
+  graph     feedforward, with branching, no conditional branching
+  saved     25 of 25 layer outputs, 1.19 MiB
+  more      .summary()  .modules  .layers  .ops  .params  .output_layers

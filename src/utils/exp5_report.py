@@ -6,11 +6,12 @@ import pandas as pd
 from matplotlib.ticker import NullLocator
 
 from src.utils.gpu_samples import sample_stats
+from src.utils.reporting import read_json
 
 COLORS = ["#195d90", "#008472", "#ae5f10", "#79449b"]
 
 
-def analyze(run):
+def analyze(run, out):
     if not (run / "DONE").exists():
         raise ValueError("The job is incomplete.")
     config = json.loads((run / "configuration.json").read_text())
@@ -75,12 +76,10 @@ def analyze(run):
     summary["gain_pct"] = 100 * summary.images_s.pct_change()
     summary["speedup"] = summary.images_s / summary.loc[4, "images_s"]
     for name, frame in [
-        ("measurements", pd.concat(windows)),
         ("samples", pd.concat(samples)),
         ("validation", validation),
     ]:
-        frame.to_csv(run / f"{name}.csv", index=False, na_rep="N/A")
-    summary.to_csv(run / "summary.csv", na_rep="N/A")
+        frame.to_csv(out / f"{name}.csv", index=False, na_rep="N/A")
     return validation, summary, pd.concat(windows), pd.concat(samples)
 
 
@@ -94,9 +93,11 @@ def merge_intervals(events):
     return np.array(merged)
 
 
-def trace_metrics(run, batch):
-    folder = run / f"batch_{batch}"
-    events = json.loads((folder / "trace.json").read_bytes())["traceEvents"]
+def trace_metrics(run, batch, out):
+    source = run / f"batch_{batch}"
+    events = read_json(source / "trace.json")["traceEvents"]
+    folder = out / source.name
+    folder.mkdir(exist_ok=True)
     (span,) = [
         e
         for e in events
@@ -302,7 +303,9 @@ def trace_plots(run, batches, out):
     for batch, panel, detail, color in zip(
         batches, axes[::2], axes[1::2], [COLORS[0], COLORS[-1]]
     ):
-        stats, durations, (span, phases, launches, devices) = trace_metrics(run, batch)
+        stats, durations, (span, phases, launches, devices) = trace_metrics(
+            run, batch, out.parent
+        )
         rows.append(stats)
         ordered = np.sort(durations)
         ax.step(
@@ -386,5 +389,4 @@ def trace_plots(run, batches, out):
     save(distribution, out / "kernels.png")
     save(fig, out / "timeline.png")
     comparison = pd.DataFrame(rows).set_index("batch")
-    comparison.to_csv(run / "trace_summary.csv")
     return comparison

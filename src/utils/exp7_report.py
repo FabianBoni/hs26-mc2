@@ -1,4 +1,3 @@
-import json
 import re
 
 import graphviz
@@ -9,6 +8,7 @@ from matplotlib.patches import Patch
 
 from src.experiments.exp7 import observe
 from src.utils.exp5_report import merge_intervals
+from src.utils.reporting import read_json as read
 
 COLORS = {
     "manual": "#246699",
@@ -21,18 +21,27 @@ COLORS = {
 SCOPES = ["forward", "backward", "combined", "training"]
 
 
-def read(path):
-    return json.loads(path.read_bytes())
-
-
-def load_results(run):
+def load_results(run, out):
     if not (run / "DONE").exists():
         raise ValueError("Incomplete job")
     env = read(run / "environment_measure.json")
     for stage in ("validate", "profile"):
         assert read(run / f"environment_{stage}.json") == env
-    compat = pd.read_csv(run / "compatibility.csv", keep_default_na=False)
-    checks = pd.read_csv(run / "correctness.csv")
+    # Preserve the precision of the recorded strings when joining the two batches.
+    for name in ("compatibility", "correctness"):
+        rows = pd.concat(
+            [
+                pd.read_csv(run / f"{name}_{b}.csv", dtype=str, keep_default_na=False)
+                for b in (4, 4096)
+            ],
+            ignore_index=True,
+        )
+        pd.testing.assert_frame_equal(
+            rows, pd.read_csv(run / f"{name}.csv", dtype=str, keep_default_na=False)
+        )
+        rows.to_csv(out / f"{name}.csv", index=False, lineterminator="\r\n")
+    compat = pd.read_csv(out / "compatibility.csv", keep_default_na=False)
+    checks = pd.read_csv(out / "correctness.csv")
     assert checks.finite.all() and checks.passed.all()
     names = read(run / "selected.json")
     raw = pd.concat(
@@ -50,7 +59,7 @@ def load_results(run):
     np.testing.assert_allclose(raw.images_s, raw.images / raw.elapsed_s)
     for scope in ("attention", "training"):
         raw[raw.scope.eq("training") == (scope == "training")].to_csv(
-            run / f"{scope}_measurements.csv", index=False
+            out / f"{scope}_measurements.csv", index=False
         )
     grouped = raw.groupby(["batch", "requested", "observed", "scope"], sort=False)
     rows = []
@@ -84,7 +93,7 @@ def load_results(run):
     metrics["memory_reduction_pct"] = 100 * (
         1 - metrics.allocated_mib / ref.allocated_mib
     )
-    metrics.to_csv(run / "metrics.csv", index=False)
+    metrics.to_csv(out / "metrics.csv", index=False)
     return env, compat, checks, metrics
 
 
@@ -111,7 +120,7 @@ def is_manual_kernel(op, shape, batch):
     return op == "aten::copy_" and shape in ([batch, 2, 64, 8], [batch, 2, 8, 64])
 
 
-def trace_stats(path, batch, requested, observed, scope, axis):
+def trace_stats(path, target, batch, requested, observed, scope, axis):
     events = read(path / f"{scope}.json")["traceEvents"]
     ops = {
         e["args"]["External id"]: e
@@ -161,7 +170,7 @@ def trace_stats(path, batch, requested, observed, scope, axis):
                 "manual_region": hit,
             }
         )
-    pd.DataFrame(records).to_csv(path / f"{scope}_device.csv", index=False)
+    pd.DataFrame(records).to_csv(target / f"{scope}_device.csv", index=False)
     pd.DataFrame(
         [
             {
@@ -173,7 +182,7 @@ def trace_stats(path, batch, requested, observed, scope, axis):
             if "dur" in op
         ]
     ).groupby(["operation", "input_shapes"]).host_us.agg(["count", "sum"]).to_csv(
-        path / f"{scope}_ops.csv"
+        target / f"{scope}_ops.csv"
     )
     if axis is not None:
         lane_events = [kernels, launches, backward, forward]
@@ -239,9 +248,13 @@ def inspect_profiles(run, metrics, plots):
                 (metrics.batch == batch) & (metrics.requested == name)
             ].observed.iloc[0]
             path = run / f"{name}_{batch}"
+            target = plots.parent / path.name
+            target.mkdir(exist_ok=True)
             for scope in ("attention", "trace"):
                 panel = axes[i, j] if scope == "attention" else panels[i, j]
-                rows.append(trace_stats(path, batch, name, observed, scope, panel))
+                rows.append(
+                    trace_stats(path, target, batch, name, observed, scope, panel)
+                )
     fig.suptitle(
         "Native attention traces   ·   One forward and backward per panel",
         weight="bold",
@@ -252,11 +265,11 @@ def inspect_profiles(run, metrics, plots):
     )
     save(training, plots, "training_timelines")
     stats = pd.DataFrame(rows)
-    stats.to_csv(run / "trace_summary.csv", index=False, na_rep="N/A")
+    stats.to_csv(plots.parent / "trace_summary.csv", index=False, na_rep="N/A")
     return stats
 
 
-def summarize(run, metrics, profiles):
+def summarize(metrics, profiles, out):
     index = ["batch", "requested", "observed"]
     result = metrics.pivot(index=index, columns="scope", values="time_ms")[
         SCOPES
@@ -280,11 +293,11 @@ def summarize(run, metrics, profiles):
         1 - result.p + result.p / result.combined_speedup
     )
     result["limit"] = 1 / (1 - result.p)
-    result.to_csv(run / "summary.csv", index=False)
+    result.to_csv(out / "summary.csv", index=False)
     return result
 
 
-def compare_previous(run, prev, metrics):
+def compare_previous(run, prev, prev_summary, metrics, out):
     def hashes(path):
         return {
             s[66:]: s[:64]
@@ -302,10 +315,22 @@ def compare_previous(run, prev, metrics):
     ):
         assert a[file] == b[file]
     env = read(run / "environment_measure.json")
-    old = pd.read_csv(prev / "summary.csv")
+    old = pd.read_csv(prev_summary)
     old_rows = []
     for r in old.itertuples():
-        info = read(prev / f"bench_{r.mode}_{r.batch}" / "environment.json")
+        benchmark = prev / f"bench_{r.mode}_{r.batch}"
+        info = read(benchmark / "environment.json")
+        windows = pd.read_csv(benchmark / "measurements.csv")
+        np.testing.assert_allclose(
+            [r.step_ms, r.images_s, r.sd_ms, r.sd_images_s],
+            [
+                1000 * windows.elapsed_s.sum() / windows.steps.sum(),
+                windows.images.sum() / windows.elapsed_s.sum(),
+                windows.step_ms.std(),
+                windows.images_s.std(),
+            ],
+            rtol=1e-10,
+        )
         for key in (
             "gpu",
             "cpu",
@@ -343,7 +368,7 @@ def compare_previous(run, prev, metrics):
         [previous, metrics.query("scope=='training'")[previous.columns]],
         ignore_index=True,
     )
-    table.to_csv(run / "experiment6_comparison.csv", index=False)
+    table.to_csv(out / "experiment6_comparison.csv", index=False)
     return table
 
 

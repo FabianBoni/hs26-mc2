@@ -7,14 +7,12 @@ import numpy as np
 import pandas as pd
 
 from src.utils.exp5_report import merge_intervals
+from src.utils.reporting import read_bytes
+from src.utils.reporting import read_json as read
 
 MODES = ("eager", "compiled")
 COLORS = {"eager": "#236693", "compiled": "#b95722"}
 HORIZONS = (10, 100, 1000, 10000, 100000)
-
-
-def read(path):
-    return json.loads(path.read_bytes())
 
 
 def crossing(extra_ms, saving_ms):
@@ -63,7 +61,7 @@ def compare(summary):
     return pd.DataFrame(comparisons).set_index("batch"), pd.DataFrame(estimates)
 
 
-def measurements(run):
+def measurements(run, out):
     if not (run / "DONE").exists():
         raise ValueError("Incomplete Slurm job")
     batches = [int(x) for x in (run / "batches.txt").read_text().split()]
@@ -135,8 +133,8 @@ def measurements(run):
         ("startup", cold),
         ("estimates", estimates),
     ):
-        table.to_csv(run / f"{name}.csv", index=False)
-    cost.to_csv(run / "compilation_cost.csv", na_rep="no finite crossing")
+        table.to_csv(out / f"{name}.csv", index=False)
+    cost.to_csv(out / "compilation_cost.csv", na_rep="no finite crossing")
     return summary, cost, estimates, raw, checks, cold
 
 
@@ -144,9 +142,8 @@ def intervals(events, start):
     return [((e["ts"] - start) / 1000, e["dur"] / 1000) for e in events]
 
 
-def trace_data(run, batch, mode, ax):
-    d = run / f"profile_{mode}_{batch}"
-    events = read(d / "trace.json")["traceEvents"]
+def trace_data(source, target, batch, mode, ax):
+    events = read(source / "trace.json")["traceEvents"]
     (span,) = [
         e
         for e in events
@@ -185,18 +182,18 @@ def trace_data(run, batch, mode, ax):
             for e in kernels
         ]
     )
-    kernel_table.to_csv(d / "kernels.csv", index=False)
+    kernel_table.to_csv(target / "kernels.csv", index=False)
     kernel_table.groupby("name").duration_us.agg(
         ["count", "mean", "median", "sum"]
-    ).sort_values("sum", ascending=False).to_csv(d / "kernel_groups.csv")
+    ).sort_values("sum", ascending=False).to_csv(target / "kernel_groups.csv")
     activity = merge_intervals(kernels + copies)
     gaps = activity[1:, 0] - activity[:-1, 1]
     pd.DataFrame({"start_us": activity[:-1, 1] - start, "gap_us": gaps}).to_csv(
-        d / "gaps.csv", index=False
+        target / "gaps.csv", index=False
     )
     pd.DataFrame(
         {"start_us": activity[:, 0] - start, "end_us": activity[:, 1] - start}
-    ).to_csv(d / "activity.csv", index=False)
+    ).to_csv(target / "activity.csv", index=False)
     stats = {
         "batch": batch,
         "mode": mode,
@@ -276,17 +273,19 @@ def profiles(run, summary, plots):
     stats = []
     evidence = []
     for (batch, mode), axis, panel in zip(summary.index, axes, panels.flat):
-        d = run / f"profile_{mode}_{batch}"
-        metrics, operator_names = trace_data(run, batch, mode, axis)
+        source = run / f"profile_{mode}_{batch}"
+        target = plots.parent / source.name
+        target.mkdir(exist_ok=True)
+        metrics, operator_names = trace_data(source, target, batch, mode, axis)
         stats.append(metrics)
-        native = pd.read_csv(d / "operators.csv")
+        native = pd.read_csv(source / "operators.csv")
         grouped = (
             native[(native.self_cpu_us > 0) & native.operation.isin(operator_names)]
             .groupby("operation")[["calls", "self_cpu_us", "self_device_us"]]
             .sum()
         )
         grouped.sort_values("self_device_us", ascending=False).to_csv(
-            d / "operator_totals.csv"
+            target / "operator_totals.csv"
         )
         top = (
             grouped.query("self_device_us > 0").nlargest(6, "self_device_us").iloc[::-1]
@@ -301,24 +300,24 @@ def profiles(run, summary, plots):
             f"{mode.title()}   ·   Batch {batch}", loc="left", weight="bold"
         )
         panel.set_xlabel("Self CUDA time over three steps (ms)")
-        comp = read(d / "compiler.json")
-        log = (d / "diagnostics.log").read_text(errors="replace")
+        comp = read(source / "compiler.json")
+        log = read_bytes(source / "diagnostics.log").decode(errors="replace")
         if mode == "compiled":
             rounds = re.findall(r"completed fusion round [^\n]+", log)
             generated = sorted(set(re.findall(r"def (triton_\w+)\(", log)))
-            names = set(pd.read_csv(d / "kernels.csv").name)
+            names = set(pd.read_csv(target / "kernels.csv").name)
             save_evidence = {
                 "fusion_rounds": rounds,
                 "generated": generated,
                 "observed": sorted(names.intersection(generated)),
             }
-            (d / "fusion.json").write_text(json.dumps(save_evidence, indent=2))
+            (target / "fusion.json").write_text(json.dumps(save_evidence, indent=2))
         events = [
             line
             for line in log.splitlines()
             if "__recompiles" in line or "__graph_breaks" in line
         ]
-        (d / "breaks_and_recompiles.txt").write_text(
+        (target / "breaks_and_recompiles.txt").write_text(
             "\n".join(events) or "No matching diagnostic entries.\n"
         )
         evidence.append(
@@ -346,8 +345,8 @@ def profiles(run, summary, plots):
     save(ops, plots, "operators")
     trace = pd.DataFrame(stats).set_index(["batch", "mode"])
     diagnostics = pd.DataFrame(evidence).set_index(["batch", "mode"])
-    trace.to_csv(run / "trace_summary.csv")
-    diagnostics.to_csv(run / "diagnostics.csv")
+    trace.to_csv(plots.parent / "trace_summary.csv")
+    diagnostics.to_csv(plots.parent / "diagnostics.csv")
     return trace, diagnostics
 
 

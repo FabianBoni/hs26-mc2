@@ -1,0 +1,9 @@
+{
+  "batch": 256,
+  "uuid": "GPU-e586db22-f7a1-fca6-64a1-4545d0663ea7",
+  "free_mib": 10676.5,
+  "total_mib": 10836.3125,
+  "status": "passed",
+  "loss": 5.931005477905273,
+  "peak_mib": 77.32568359375
+}

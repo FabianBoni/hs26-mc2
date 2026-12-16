@@ -5,6 +5,8 @@ import matplotlib.pyplot as plt
 import pandas as pd
 from matplotlib.ticker import ScalarFormatter
 
+from src.utils.reporting import read_json
+
 MODES = ["baseline", "basic", "shapes_stacks", "torchlens"]
 LABELS = ["Baseline", "Basic profiler", "Shapes + stacks", "TorchLens"]
 COLORS = ["#236289", "#00836c", "#ce7800", "#8845a3"]
@@ -52,7 +54,8 @@ def bars(data, columns, title, target, errors=None, log=False):
     plt.close(fig)
 
 
-def render_graph(directory):
+def render_graph(directory, target):
+    target.mkdir(parents=True, exist_ok=True)
     layers = pd.read_csv(directory / "torchlens_layers.csv").fillna("")
     graph = graphviz.Digraph(
         graph_attr={"dpi": "110", "nodesep": ".25", "ranksep": ".18"},
@@ -75,7 +78,7 @@ def render_graph(directory):
         for parent in json.loads(layer.parents):
             graph.edge(parent, layer.layer_label)
     for fmt in ("svg", "png"):
-        (directory / f"torchlens_graph.{fmt}").write_bytes(graph.pipe(format=fmt))
+        (target / f"torchlens_graph.{fmt}").write_bytes(graph.pipe(format=fmt))
 
 
 def timeline(directory, target):
@@ -83,9 +86,7 @@ def timeline(directory, target):
     for ax, mode, color in zip(
         axes, ("baseline", "torchlens"), (COLORS[0], COLORS[-1])
     ):
-        events = json.loads((directory / f"diagnostic_{mode}.json").read_bytes())[
-            "traceEvents"
-        ]
+        events = read_json(directory / f"diagnostic_{mode}.json")["traceEvents"]
         (span,) = [
             e
             for e in events

@@ -1,0 +1,21 @@
+{
+  "steps": {
+    "4": 1600,
+    "4096": 200
+  },
+  "warmup": 15,
+  "repeats": 5,
+  "qkv_stride": [
+    1024,
+    8,
+    16,
+    1
+  ],
+  "model": "SmallViT",
+  "optimizer": "Adam",
+  "loss": "cross_entropy",
+  "scale": 0.35355339059327373,
+  "dropout": 0,
+  "causal": false,
+  "mask": null
+}

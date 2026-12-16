@@ -1,0 +1,27 @@
+{
+  "source_sha256": "be7735a05fc686cbdf67ff29c4451ef1e35d7dcfbe74af7bf31c46ad82dfa103",
+  "batches": {
+    "4": {
+      "images": [
+        4,
+        3,
+        64,
+        64
+      ],
+      "labels": [
+        4
+      ]
+    },
+    "64": {
+      "images": [
+        64,
+        3,
+        64,
+        64
+      ],
+      "labels": [
+        64
+      ]
+    }
+  }
+}
